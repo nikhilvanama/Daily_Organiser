@@ -156,7 +156,7 @@ import { parseNaturalLanguagePlan, ParsedSmartPlan } from '../../../core/utils/s
               @for (plan of pagedTasks; track plan.id) {
                 <!-- Each plan row: type icon, title/metadata, priority badge, status dropdown, actions -->
                 <div class="plan-row" [class.done]="plan.status === 'DONE'">
-                  <div class="plan-header-side" [class.has-loc]="!!plan.location">
+                  <div class="plan-header-side">
                     <!-- Plan type icon: white custom glyph on a glowing gradient tile -->
                     <div class="plan-type-icon" [style.background]="tileBg(plan.type)" [style.box-shadow]="tileShadow(plan.type)">
                       <app-plan-icon [type]="plan.type" [size]="19" />
@@ -466,8 +466,10 @@ import { parseNaturalLanguagePlan, ParsedSmartPlan } from '../../../core/utils/s
     </div>
 
     <!-- Modal for creating or editing a plan -->
-    <app-modal [isOpen]="showForm" [title]="editingTask ? 'Edit Plan' : 'Add Plan'" (close)="closeForm()" maxWidth="560px">
-      <app-task-form [task]="editingTask" (saved)="onSaved()" (cancelled)="closeForm()" />
+    <app-modal [isOpen]="showForm" [title]="editingTask?.id ? 'Edit Plan' : 'Add Plan'" (close)="closeForm()" maxWidth="560px">
+      @if (showForm) {
+        <app-task-form [task]="editingTask" (saved)="onSaved()" (cancelled)="closeForm()" />
+      }
     </app-modal>
 
     <app-confirm-dialog
@@ -709,21 +711,17 @@ import { parseNaturalLanguagePlan, ParsedSmartPlan } from '../../../core/utils/s
 
     /* Left header side on desktop: icon + main content */
     .plan-header-side {
-      display: flex; align-items: center; gap: 12px;
+      display: flex; align-items: flex-start; gap: 12px;
       flex: 1; min-width: 0;
     }
-    .plan-header-side.has-loc {
-      align-items: stretch;
-    }
 
-    /* Plan type icon: white custom glyph on a glowing gradient tile */
+    /* Plan type icon: always a square tile, never stretched vertically */
     .plan-type-icon {
-      width: 36px; height: 36px; border-radius: 11px; color: #fff;
+      width: 38px; height: 38px; aspect-ratio: 1 / 1;
+      min-width: 38px; min-height: 38px; max-width: 38px; max-height: 38px;
+      border-radius: 11px; color: #fff;
       display: flex; align-items: center; justify-content: center;
-      flex-shrink: 0;
-    }
-    .plan-header-side.has-loc .plan-type-icon {
-      width: 42px; height: auto; align-self: stretch; min-height: 44px; border-radius: 12px;
+      flex-shrink: 0; align-self: flex-start; margin-top: 1px;
     }
 
     /* Main content column */
@@ -851,30 +849,23 @@ import { parseNaturalLanguagePlan, ParsedSmartPlan } from '../../../core/utils/s
 
       .plan-header-side {
         display: flex;
-        align-items: center;
+        align-items: flex-start;
         gap: 10px;
         width: 100%;
       }
 
-      /* Only if right side in 2 lines [title, location in each line]:
-         the left side icon height should match right side [title, location] height */
-      .plan-header-side.has-loc {
-        align-items: stretch;
-      }
-
       .plan-type-icon {
-        width: 36px;
-        height: 36px;
+        width: 38px;
+        height: 38px;
+        aspect-ratio: 1 / 1;
+        min-width: 38px;
+        min-height: 38px;
+        max-width: 38px;
+        max-height: 38px;
         border-radius: 10px;
-        margin-top: 0;
-      }
-
-      .plan-header-side.has-loc .plan-type-icon {
-        width: 42px;
-        height: auto;
-        align-self: stretch;
-        min-height: 44px;
-        border-radius: 11px;
+        margin-top: 2px;
+        align-self: flex-start;
+        flex-shrink: 0;
       }
 
       .plan-main {
@@ -1136,13 +1127,63 @@ export class TaskListComponent implements OnInit {
     this.filterForm.valueChanges.subscribe(() => this.loadTasks());
     // Re-sort & re-paginate whenever the underlying task list changes
     this.taskService.tasks$.subscribe((tasks) => {
+      const now = new Date();
+      const pad = (n: number) => String(n).padStart(2, '0');
+      const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+      const tomDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+      const tomStr = `${tomDate.getFullYear()}-${pad(tomDate.getMonth() + 1)}-${pad(tomDate.getDate())}`;
+
+      const getDueDateStr = (t: Task) => {
+        if (!t.dueDate) return null;
+        return t.dueDate.split('T')[0];
+      };
+
+      const getRank = (t: Task) => {
+        if (t.status === 'DONE') return 5;
+        const d = getDueDateStr(t);
+        if (d === tomStr) return 0; // Tomorrow's plan: #1 priority
+        if (d === todayStr) return 1; // Today's plan: #2 priority
+        if (d && d > tomStr) return 2; // Upcoming plans after tomorrow
+        if (d && d < todayStr) return 3; // Overdue / past plans
+        return 4; // Plans without due date
+      };
+
       this.sortedTasks = [...tasks].sort((a, b) => {
-        const aDone = a.status === 'DONE' ? 1 : 0;
-        const bDone = b.status === 'DONE' ? 1 : 0;
-        // DONE rows sink to the bottom; within DONE, latest date first.
-        if (aDone !== bDone) return aDone - bDone;
-        if (aDone === 1) return this.planDateKey(b) - this.planDateKey(a);
-        return 0;
+        const rankA = getRank(a);
+        const rankB = getRank(b);
+        if (rankA !== rankB) return rankA - rankB;
+
+        // DONE rows sink to bottom; within DONE, latest date first.
+        if (rankA === 5) {
+          return this.planDateKey(b) - this.planDateKey(a);
+        }
+
+        // Tomorrow (0) or Today (1): sort by startTime earliest first, then newest created
+        if (rankA === 0 || rankA === 1) {
+          const timeA = a.startTime || '';
+          const timeB = b.startTime || '';
+          if (timeA && timeB && timeA !== timeB) return timeA.localeCompare(timeB);
+          if (timeA && !timeB) return -1;
+          if (!timeA && timeB) return 1;
+          const aCreated = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+          const bCreated = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+          return bCreated - aCreated;
+        }
+
+        // Upcoming after tomorrow (2) or Overdue (3): sort chronologically (earliest first)
+        if (rankA === 2 || rankA === 3) {
+          const dateDiff = new Date(a.dueDate!).getTime() - new Date(b.dueDate!).getTime();
+          if (dateDiff !== 0) return dateDiff;
+          const timeA = a.startTime || '';
+          const timeB = b.startTime || '';
+          if (timeA && timeB && timeA !== timeB) return timeA.localeCompare(timeB);
+          return 0;
+        }
+
+        // No due date (4): newest created first
+        const aCreated = a.createdAt ? new Date(a.createdAt).getTime() : 0;
+        const bCreated = b.createdAt ? new Date(b.createdAt).getTime() : 0;
+        return bCreated - aCreated;
       });
       // Clamp current page if the list shrank (e.g. after deletion or filter change)
       if (this.currentPage > this.totalPages) this.currentPage = Math.max(1, this.totalPages);
@@ -1205,7 +1246,12 @@ export class TaskListComponent implements OnInit {
   }
 
   // Called when the form saves successfully — close modal, show toast, reload list
-  onSaved() { this.closeForm(); this.toast.success('Saved'); this.loadTasks(); }
+  onSaved() {
+    const isEdit = !!this.editingTask?.id;
+    this.closeForm();
+    this.toast.success(isEdit ? 'Plan updated' : 'Plan created successfully');
+    this.loadTasks();
+  }
   // Close the modal and reset the editing state
   closeForm() { this.showForm = false; this.editingTask = null; }
   // Reset all filters to their default values and reload the unfiltered list

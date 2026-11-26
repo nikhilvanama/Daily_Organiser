@@ -1,7 +1,8 @@
 import { Component, EventEmitter, inject, Input, OnChanges, OnInit, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TaskService } from '../task.service';
-import { Task, PLAN_TYPES, PlanType, Subtask } from '../../../core/models/task.model';
+import { Task, PLAN_TYPES, PlanType, Subtask, CreateTaskDto, TaskStatus } from '../../../core/models/task.model';
+import { ToastService } from '../../../core/services/toast.service';
 
 @Component({
   selector: 'app-task-form',
@@ -280,8 +281,18 @@ import { Task, PLAN_TYPES, PlanType, Subtask } from '../../../core/models/task.m
 
       <div class="form-actions">
         <button type="button" class="btn-ghost" (click)="cancelled.emit()">Cancel</button>
-        <button type="submit" class="btn-primary" [disabled]="form.invalid || loading">
-          {{ loading ? 'Saving...' : (task?.id ? 'Update Plan' : 'Add Plan') }}
+        <button
+          type="submit"
+          class="btn-primary"
+          (click)="submit()"
+          [disabled]="loading"
+        >
+          @if (loading) {
+            <span class="btn-spinner"></span>
+            <span>{{ task?.id ? 'Updating...' : 'Saving...' }}</span>
+          } @else {
+            <span>{{ task?.id ? 'Update Plan' : 'Add Plan' }}</span>
+          }
         </button>
       </div>
     </form>
@@ -328,6 +339,7 @@ export class TaskFormComponent implements OnInit, OnChanges {
 
   private fb = inject(FormBuilder);
   private taskService = inject(TaskService);
+  private toast = inject(ToastService);
   planTypes = PLAN_TYPES;
 
   loading = false;
@@ -430,7 +442,7 @@ export class TaskFormComponent implements OnInit, OnChanges {
   }
 
   private fillForm() {
-    if (this.task) {
+    if (this.task && this.task.id) {
       this.selectedType = (this.task.type as PlanType) || 'task';
       this.subtasks = (this.task.subtasks || []).map(s => ({ ...s }));
       this.newSubtaskTitle = '';
@@ -453,12 +465,13 @@ export class TaskFormComponent implements OnInit, OnChanges {
         categoryId: this.task.categoryId ?? '',
       });
     } else {
+      const defaultStatus = (this.task?.status as TaskStatus) || 'TODO';
       this.selectedType = 'task';
       this.subtasks = [];
       this.newSubtaskTitle = '';
       this.form.reset({
         title: '', description: '', type: 'task', priority: 'MEDIUM',
-        status: 'TODO', dueDate: '', endDate: '', startTime: '', endTime: '',
+        status: defaultStatus, dueDate: '', endDate: '', startTime: '', endTime: '',
         location: '', boardingStation: '', destinationStation: '', trainNumber: '',
         departureTime: '', meetingLink: '', categoryId: '',
       });
@@ -466,33 +479,51 @@ export class TaskFormComponent implements OnInit, OnChanges {
   }
 
   submit() {
-    if (this.form.invalid) return;
+    if (this.loading) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.toast.error('Please enter a plan title');
+      return;
+    }
+    const rawTitle = this.form.value.title;
+    if (!rawTitle || !rawTitle.trim()) {
+      this.toast.error('Please enter a plan title');
+      return;
+    }
+
     this.loading = true;
     const v = this.form.value;
+    const isEdit = !!(this.task && this.task.id);
+    const cleanField = (val: string | null | undefined) => (val && val.trim()) ? val.trim() : (isEdit ? null : undefined);
+
     const dto: any = {
-      title: v.title,
-      description: v.description || undefined,
-      type: v.type,
-      priority: v.priority,
-      status: v.status,
-      dueDate: v.dueDate || undefined,
-      endDate: v.endDate || undefined,
-      startTime: v.startTime || undefined,
-      endTime: v.endTime || undefined,
-      location: v.location || undefined,
-      boardingStation: v.boardingStation || undefined,
-      destinationStation: v.destinationStation || undefined,
-      trainNumber: v.trainNumber || undefined,
-      departureTime: v.departureTime || undefined,
-      meetingLink: v.meetingLink || undefined,
-      categoryId: v.categoryId || undefined,
-      subtasks: this.subtasks,
+      title: rawTitle.trim(),
+      description: cleanField(v.description),
+      type: (v.type as PlanType) || this.selectedType || 'task',
+      priority: (v.priority as any) || 'MEDIUM',
+      status: (v.status as any) || 'TODO',
+      dueDate: v.dueDate ? v.dueDate : (isEdit ? null : undefined),
+      endDate: v.endDate ? v.endDate : (isEdit ? null : undefined),
+      startTime: v.startTime ? v.startTime : (isEdit ? null : undefined),
+      endTime: v.endTime ? v.endTime : (isEdit ? null : undefined),
+      location: cleanField(v.location),
+      boardingStation: cleanField(v.boardingStation),
+      destinationStation: cleanField(v.destinationStation),
+      trainNumber: cleanField(v.trainNumber),
+      departureTime: v.departureTime ? v.departureTime : (isEdit ? null : undefined),
+      meetingLink: cleanField(v.meetingLink),
+      categoryId: cleanField(v.categoryId),
+      subtasks: this.subtasks ?? [],
     };
 
-    const req = this.task?.id ? this.taskService.update(this.task.id, dto) : this.taskService.create(dto);
+    const req = isEdit
+      ? this.taskService.update(this.task!.id, dto)
+      : this.taskService.create(dto);
+
     req.subscribe({
       next: () => {
         this.loading = false;
+        this.toast.success(isEdit ? 'Plan updated successfully' : 'Plan created successfully');
         // Reset form after save so reopening shows a clean form
         this.selectedType = 'task';
         this.subtasks = [];
@@ -505,7 +536,12 @@ export class TaskFormComponent implements OnInit, OnChanges {
         });
         this.saved.emit();
       },
-      error: () => { this.loading = false; },
+      error: (err) => {
+        this.loading = false;
+        console.error('Failed to save plan:', err);
+        const errVal = err?.error?.message || err?.message || 'Failed to save plan. Please try again.';
+        this.toast.error(Array.isArray(errVal) ? errVal.join(', ') : errVal);
+      },
     });
   }
 }

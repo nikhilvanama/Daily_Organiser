@@ -2,6 +2,7 @@ import { Component, EventEmitter, inject, Input, OnChanges, OnInit, Output, Simp
 import { FormBuilder, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TripService } from '../trip.service';
 import { Trip, TripChecklistItem, TripStatus, TRIP_COLUMNS } from '../../../core/models/trip.model';
+import { ToastService } from '../../../core/services/toast.service';
 
 const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'AUD', 'CAD', 'AED', 'SGD'] as const;
 
@@ -106,8 +107,18 @@ const CURRENCIES = ['INR', 'USD', 'EUR', 'GBP', 'AUD', 'CAD', 'AED', 'SGD'] as c
         }
         <div class="actions-right">
           <button type="button" class="btn-ghost" (click)="cancelled.emit()">Cancel</button>
-          <button type="submit" class="btn-primary" [disabled]="form.invalid || loading">
-            {{ loading ? 'Saving…' : (trip ? 'Update' : 'Save trip') }}
+          <button
+            type="submit"
+            class="btn-primary"
+            (click)="submit()"
+            [disabled]="loading"
+          >
+            @if (loading) {
+              <span class="btn-spinner"></span>
+              <span>{{ trip ? 'Updating…' : 'Saving…' }}</span>
+            } @else {
+              <span>{{ trip ? 'Update' : 'Save trip' }}</span>
+            }
           </button>
         </div>
       </div>
@@ -157,6 +168,7 @@ export class TripFormComponent implements OnInit, OnChanges {
 
   private fb = inject(FormBuilder);
   private tripService = inject(TripService);
+  private toast = inject(ToastService);
 
   loading = false;
   allStatuses = TRIP_COLUMNS;
@@ -230,33 +242,61 @@ export class TripFormComponent implements OnInit, OnChanges {
   }
 
   submit() {
-    if (this.form.invalid) return;
+    if (this.loading) return;
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.toast.error('Please enter a trip title');
+      return;
+    }
+    const rawTitle = this.form.value.title;
+    if (!rawTitle || !rawTitle.trim()) {
+      this.toast.error('Please enter a trip title');
+      return;
+    }
     this.loading = true;
     const raw = this.form.value;
-    const isEdit = !!this.trip;
+    const isEdit = !!(this.trip && this.trip.id);
     const blankOrNull = (v: string | null | undefined) => {
       const trimmed = (v ?? '').trim();
       if (trimmed) return trimmed;
       return isEdit ? null : undefined;
     };
+
+    let budgetVal: number | null | undefined = undefined;
+    if (raw.budget !== null && raw.budget !== undefined && raw.budget !== ('' as any)) {
+      const num = Number(raw.budget);
+      budgetVal = isNaN(num) ? (isEdit ? null : undefined) : num;
+    } else if (isEdit) {
+      budgetVal = null;
+    }
+
     const dto: any = {
-      title: raw.title!,
+      title: rawTitle.trim(),
       destination: blankOrNull(raw.destination),
       status: raw.status ?? 'BUCKET',
       startDate: raw.startDate ? raw.startDate : (isEdit ? null : undefined),
       endDate: raw.endDate ? raw.endDate : (isEdit ? null : undefined),
       companions: blankOrNull(raw.companions),
-      budget: raw.budget ?? (isEdit ? null : undefined),
+      budget: budgetVal,
       currency: raw.currency || 'INR',
       notes: blankOrNull(raw.notes),
       checklist: this.checklist,
     };
-    const op$ = this.trip
-      ? this.tripService.update(this.trip.id, dto)
+    const op$ = isEdit
+      ? this.tripService.update(this.trip!.id, dto)
       : this.tripService.create(dto);
     op$.subscribe({
-      next: (t) => { this.loading = false; this.saved.emit(t); },
-      error: () => { this.loading = false; },
+      next: (t) => {
+        this.loading = false;
+        this.toast.success(isEdit ? 'Trip updated successfully' : 'Trip saved successfully');
+        this.saved.emit(t);
+      },
+      error: (err) => {
+        this.loading = false;
+        console.error('Failed to save trip:', err);
+        const msg = err?.error?.message || err?.message || 'Failed to update trip. Please try again.';
+        this.toast.error(Array.isArray(msg) ? msg.join(', ') : msg);
+      },
     });
   }
 }

@@ -208,7 +208,9 @@ import { ConfirmDialogComponent } from '../../../shared/components/confirm-dialo
     </div>
 
     <app-modal [isOpen]="showEdit" title="Edit Plan" (close)="showEdit = false" maxWidth="560px">
-      <app-task-form [task]="task()" (saved)="onEdited()" (cancelled)="showEdit = false" />
+      @if (showEdit && task()) {
+        <app-task-form [task]="task()" (saved)="onEdited()" (cancelled)="showEdit = false" />
+      }
     </app-modal>
 
     <app-confirm-dialog

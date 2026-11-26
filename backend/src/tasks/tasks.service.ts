@@ -174,12 +174,58 @@ export class TasksService {
     // Apply optional type filter (e.g., task, trip, train, dinner, meeting) if provided in the query string
     if (type) tasks = tasks.filter((t: any) => t.type === type);
 
-    // Sort by dueDate: earliest first, tasks without dates go to the end
+    // Prioritize tomorrow's plans first, followed by today's plans, other upcoming plans chronologically,
+    // overdue plans, plans without due dates (newest first), and finally completed (DONE) plans at the bottom.
+    const now = new Date();
+    const pad = (n: number) => String(n).padStart(2, '0');
+    const todayStr = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
+    const tomDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    const tomStr = `${tomDate.getFullYear()}-${pad(tomDate.getMonth() + 1)}-${pad(tomDate.getDate())}`;
+
+    const getRank = (t: any) => {
+      if (t.status === 'DONE') return 5;
+      if (!t.dueDate) return 4;
+      const d = String(t.dueDate).split('T')[0];
+      if (d === tomStr) return 0; // Tomorrow's plan: #1 priority
+      if (d === todayStr) return 1; // Today's plan: #2 priority
+      if (d > tomStr) return 2; // Upcoming plans after tomorrow
+      return 3; // Overdue / past active plans
+    };
+
     tasks.sort((a: any, b: any) => {
-      if (!a.dueDate && !b.dueDate) return 0;
-      if (!a.dueDate) return 1;
-      if (!b.dueDate) return -1;
-      return new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+      const rankA = getRank(a);
+      const rankB = getRank(b);
+      if (rankA !== rankB) return rankA - rankB;
+
+      // DONE plans sink to bottom: most recently completed / latest date first
+      if (rankA === 5) {
+        const dateA = a.dueDate ? new Date(a.dueDate).getTime() : (a.updatedAt ? new Date(a.updatedAt).getTime() : 0);
+        const dateB = b.dueDate ? new Date(b.dueDate).getTime() : (b.updatedAt ? new Date(b.updatedAt).getTime() : 0);
+        return dateB - dateA;
+      }
+
+      // Tomorrow (0) and Today (1): sort by startTime earliest first, then newest created
+      if (rankA === 0 || rankA === 1) {
+        const timeA = a.startTime || '';
+        const timeB = b.startTime || '';
+        if (timeA && timeB && timeA !== timeB) return timeA.localeCompare(timeB);
+        if (timeA && !timeB) return -1;
+        if (!timeA && timeB) return 1;
+        return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
+      }
+
+      // Upcoming after tomorrow (2) and Overdue (3): sort chronologically (earliest first)
+      if (rankA === 2 || rankA === 3) {
+        const dateDiff = new Date(a.dueDate).getTime() - new Date(b.dueDate).getTime();
+        if (dateDiff !== 0) return dateDiff;
+        const timeA = a.startTime || '';
+        const timeB = b.startTime || '';
+        if (timeA && timeB && timeA !== timeB) return timeA.localeCompare(timeB);
+        return 0;
+      }
+
+      // No due date (4): newest created first
+      return new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime();
     });
 
     return this.withCategories(tasks);
