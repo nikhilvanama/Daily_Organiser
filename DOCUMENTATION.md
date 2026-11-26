@@ -9,28 +9,30 @@
 1. [What is this project?](#1-what-is-this-project)
 2. [The big picture: how a modern web app works](#2-the-big-picture-how-a-modern-web-app-works)
 3. [The three layers explained](#3-the-three-layers-explained)
-4. [Tech stack & why each piece exists](#4-tech-stack--why-each-piece-exists)
+4. [Tech stack & why each piece exists](#4-tech-stack-why-each-piece-exists)
 5. [Project structure (annotated)](#5-project-structure-annotated)
 6. [Following a click: full data flow example](#6-following-a-click-full-data-flow-example)
 7. [Authentication explained](#7-authentication-explained)
 8. [Feature deep-dives](#8-feature-deep-dives)
-   - [My Plans (Tasks)](#81-my-plans-tasks)
-   - [Goals](#82-goals)
-   - [Daily Routine (Habits)](#83-daily-routine-habits)
-   - [Calendar](#84-calendar)
-   - [Dashboard](#85-dashboard)
-   - [Journal](#86-journal)
-   - [Projects (freelance tracker)](#87-projects-freelance-tracker)
-   - [Google Calendar integration (two-way)](#88-google-calendar-integration-two-way)
-   - [Trips (Kanban)](#89-trips-kanban)
-   - [Buy List (Kanban)](#810-buy-list-kanban)
-   - [Appearance: themes & accent colors](#811-appearance-themes--accent-colors)
-   - [Global search (Ctrl+K)](#812-global-search-ctrlk)
-   - [AI Assistant (Gemini)](#813-ai-assistant-gemini)
-   - [PWA & Mobile App Experience](#814-pwa--mobile-app-experience)
-   - [Sidebar modules](#815-sidebar-modules)
-   - [Push notification reminders](#816-push-notification-reminders)
-   - [Analytics & Retrospectives](#817-analytics--retrospectives)
+   - [8.1 My Plans (Tasks)](#81-my-plans-tasks)
+   - [8.2 Goals](#82-goals)
+   - [8.3 Daily Routine (Habits)](#83-daily-routine-habits)
+   - [8.4 Calendar](#84-calendar)
+   - [8.5 Dashboard](#85-dashboard)
+   - [8.6 Journal](#86-journal)
+   - [8.7 Projects (freelance tracker)](#87-projects-freelance-tracker)
+   - [8.8 Google Calendar integration (two-way)](#88-google-calendar-integration-two-way)
+   - [8.9 Trips (Kanban)](#89-trips-kanban)
+   - [8.10 Buy List (Kanban)](#810-buy-list-kanban)
+   - [8.11 Appearance: themes & accent colors](#811-appearance-themes-accent-colors)
+   - [8.12 Global search (Ctrl+K)](#812-global-search-ctrlk)
+   - [8.13 AI Assistant (Gemini)](#813-ai-assistant-gemini)
+   - [8.14 PWA & Mobile App Experience](#814-pwa-mobile-app-experience)
+   - [8.15 Sidebar modules](#815-sidebar-modules)
+   - [8.16 Push notification reminders](#816-push-notification-reminders)
+   - [8.17 Analytics & Retrospectives](#817-analytics-retrospectives)
+   - [8.18 Categories](#818-categories)
+   - [8.19 Authentication & Glassmorphic UI](#819-authentication--glassmorphic-ui)
 9. [Recurring patterns you'll see in the code](#9-recurring-patterns-youll-see-in-the-code)
 10. [Adding a new feature module](#10-adding-a-new-feature-module)
 11. [Running the project locally](#11-running-the-project-locally)
@@ -38,11 +40,12 @@
     - [12.1 Frontend (Angular) concepts](#121-frontend-angular-concepts)
     - [12.2 Backend (NestJS) concepts](#122-backend-nestjs-concepts)
     - [12.3 Database (Firebase) concepts](#123-database-firebase-concepts)
-    - [12.4 Cross-cutting / fullstack concepts](#124-cross-cutting--fullstack-concepts)
+    - [12.4 Cross-cutting / fullstack concepts](#124-cross-cutting-fullstack-concepts)
 13. [Glossary](#13-glossary)
 
 ---
 
+<a id="1-what-is-this-project"></a>
 ## 1. What is this project?
 
 ### Purpose
@@ -74,10 +77,10 @@ If your needs overlap, this is for you. If you need team collaboration, a differ
 | **Daily Routine (Habits)** | Per-weekday recurring habits with time intervals, current streak, 30-day heatmap, schedule filter chips (Every day / Weekdays / Weekends / Mon–Sun), date navigation to backfill missed days, optimistic toggle for instant UI |
 | **Journal** | One reflection entry per day, with mood emoji, title, body, streak of consecutive days journaled, calendar date-picker with entry dots, browse-past-entries list, and a "✨ Draft from my day" button where the AI writes the entry from that day's tasks (or checked habits) for review |
 | **Projects** (freelance) | Project pipeline (LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID / LOST / ON_HOLD), per-project payments, **Payment Pending filter chip**, interactive outstanding-balance stat card, deadlines, progress %, sample links, live search |
-| **Trips** | Kanban board for travel plans (Bucket List → Planning → Booked → Visited). Drag-and-drop between columns. Integrated **Trip Checklist** (`☑ 3/5`) for preparation, stay, and packing. Trips with dates auto-sync to calendar and trigger habit trip-day exclusion. Past BOOKED trips auto-promote to Visited |
+| **Trips** | Kanban board for travel plans (Bucket List → Planning → Booked → Visited). Drag-and-drop between columns. Integrated **Trip Preparation & Packing Checklist** (`☑ 3/5`) with pre-trip quick templates (Essentials Pack, Packing List, Itinerary & Spots) and category tagging (Tickets, Stay, Places, Packing, Other). Consolidated Notes field for reference reels, blogs, and itineraries. Auto-syncs to calendar and triggers habit trip-day exclusion |
 | **Buy List** | Kanban board for things to remember to buy (Want → Considering → Bought → Skipped). Drag-and-drop between columns. Viewport-height columns with internal card scrolling. Auto-stamps "bought on" date when moved to Bought |
 | **Calendar** | Monthly grid showing plans + Google Calendar events (festivals, holidays, restaurant/movie bookings) plotted by date; weekends/birthdays/holidays/leaves/✈trip overlays; day summary popup with task details. Custom month-picker dropdown lets you jump to any month/year |
-| **Categories** | User-defined color-coded labels for grouping tasks |
+| **Categories** | User-defined color-coded labels (10 palette colors) for grouping tasks, plans, and wishlists via Category Manager modal |
 | **Google Calendar sync** | Two-way: pushes app plans to your primary Google calendar, AND pulls events from all your subscribed calendars (holidays, birthdays, third-party bookings) into the app's calendar view |
 | **Profile** | Edit display name, email, password, employment + office hours, weekend days, date of birth, plus the Appearance section (theme + primary color), Sidebar Modules (choose which modules appear in the nav), and Notifications (push reminder toggle + test) |
 | **Push reminders** | Web Push notifications: an 8:00 AM nudge to check the daily routine and an 11:00 PM journal reminder sent only if that day's entry is missing — with catch-up delivery when the server was asleep at the exact minute |
@@ -86,8 +89,7 @@ If your needs overlap, this is for you. If you need team collaboration, a differ
 | **AI Assistant** | Floating Gemini-powered chat on every screen: natural-language quick-add for plans, polished journal entries from rough notes, trip creation, trip *moves* ("move X to booked"), and Buy List items — with slash commands (/plan /journal /trip /buy) to force the target, voice input (Web Speech API), and one-tap Undo |
 | **Analytics & Retrospectives** | KPI cards, daily activity chart, Weekly Review, **Retrospective Review Mode** (Weekly & Monthly review breakdowns with category distribution and reflection metrics), routine-by-weekday and activity-mix charts |
 | **PWA & Mobile App Experience** | Installable on mobile (Add to Home screen): app icon, full-screen standalone mode, **5-tab bottom navigation bar** with raised center AI orb, **3x3 modal grid drawer** for secondary modules, and header profile avatar dropdown with quick logout |
-| **Auth** | Email/password register + login, JWT access + refresh token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism in dark mode |
-
+| **Auth** | Email/password register + login, JWT access + refresh token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism card design in dark mode and password visibility toggle |
 ### How it's organized
 
 It's a **full-stack** app: there's a **frontend** (what you see in the browser), a **backend** (a separate program running on a server), and a **database** (where data is stored permanently). All three are in this repo:
@@ -101,6 +103,7 @@ Daily Organiser/
 
 ---
 
+<a id="2-the-big-picture-how-a-modern-web-app-works"></a>
 ## 2. The big picture: how a modern web app works
 
 If you've only built static HTML/CSS/JS sites, the jump to "full-stack" can feel mysterious. Here's the mental model.
@@ -135,6 +138,7 @@ The frontend and backend talk over **HTTP** (the same protocol your browser uses
 
 ---
 
+<a id="3-the-three-layers-explained"></a>
 ## 3. The three layers explained
 
 ### HTTP: the language between frontend & backend
@@ -206,6 +210,7 @@ The backend uses Firebase's Admin SDK to read/write this tree. See `backend/src/
 
 ---
 
+<a id="4-tech-stack-why-each-piece-exists"></a>
 ## 4. Tech stack & why each piece exists
 
 ### Frontend: Angular 19
@@ -276,6 +281,7 @@ When the access token expires, the frontend silently calls `/api/auth/refresh` w
 
 ---
 
+<a id="5-project-structure-annotated"></a>
 ## 5. Project structure (annotated)
 
 ### Frontend (`frontend/src/app/`)
@@ -513,6 +519,7 @@ This is intentional — we keep modules orthogonal so each can evolve without ri
 
 ---
 
+<a id="6-following-a-click-full-data-flow-example"></a>
 ## 6. Following a click: full data flow example
 
 Let's trace **"User checks off the Wakeup habit on the dashboard"** through every layer.
@@ -672,6 +679,7 @@ But thanks to the optimistic update in step 3, the checkbox actually flipped **i
 
 ---
 
+<a id="7-authentication-explained"></a>
 ## 7. Authentication explained
 
 ### Why JWT?
@@ -757,36 +765,2587 @@ The guard checks for this decorator and skips the JWT check.
 
 ---
 
+<a id="8-feature-deep-dives"></a>
 ## 8. Feature deep-dives
 
+<a id="81-my-plans-tasks"></a>
 ### 8.1 My Plans (Tasks)
 
-A "plan" is the generic term — it can be a task, trip, train trip, dinner reservation, meeting, event, reminder, outing, health appointment, or celebration. They all share one schema with a `type` field. The full type list with icons and colors lives in the `PLAN_TYPES` constant (`core/models/task.model.ts`); the backend stores `type` as a free string, so adding a new type is a frontend-only change — chips, list, dashboard, and calendar all pick it up from the constant. The Outing (🎡 pink), Health (🩺 teal), and Celebration (🎉 rose) types share the event-style form fields (date, time, venue, priority) with their own placeholders.
+A "plan" is the universal scheduling entity in Daily Organizer — it represents any scheduled activity: general task, trip, train journey, dinner reservation, meeting, event, reminder, casual outing, health appointment, or celebration. They all share one flexible schema with a `type` field. The complete type list with custom duotone icons and theme-adaptive colors lives in the `PLAN_TYPES` constant (`core/models/task.model.ts`); the backend stores `type` as a free string, so adding or styling a type is seamlessly picked up by chips, lists, boards, the dashboard, and the calendar.
+
+**10 Distinct Plan Types**:
+- **Task** (✓ Blue `#3b82f6`): General to-dos, coding sprints, work deliverables.
+- **Trip** (✈ Green `#10b981`): Multi-day travel getaways and vacations (auto-syncs to Calendar).
+- **Journey** (🚆 Indigo `#6366f1`): Transit, train rides, flights with departure station & train numbers.
+- **Food** (🍽 Amber `#f59e0b`): Lunches, dinners, reservations, food orders.
+- **Meeting** (👥 Purple `#8b5cf6`): Zoom/Google Meet calls, client check-ins with meeting links.
+- **Event** (🎟 Teal `#14b8a6`): Conferences, community days, ticketed summits.
+- **Reminder** (🔔 Yellow `#eab308`): Time-sensitive quick nudges.
+- **Outing** (🎡 Pink `#ec4899`): Movies, theater shows, weekend hangouts.
+- **Health** (🩺 Cyan `#06b6d4`): Gym workouts, doctor appointments, meditation.
+- **Celebration** (🎉 Rose `#f43f5e`): Birthdays, anniversaries, party milestones.
 
 **Dual View Modes (List vs. Kanban Board)**:
-- **List View**: Classic paginated table view (15 per page) with DONE-last sorting, type chips, and status/priority dropdowns.
-- **Kanban Board View**: Modern 3-lane board (`To Do`, `In Progress`, `Done`) with lane counters and drag-and-drop transitions. Each card is compact and features a category pill (`✈ Trip`), priority dot indicator, clamped title, location, metadata tags, and micro-action buttons (`Start →`, `✓`, `←`, `↩ Reopen`). The view toggle sits on the right end of the filters bar (compact icon on mobile).
+- **List View**: Classic paginated table view (15 per page) with priority badges, checklist counters, type chips, and inline status/priority dropdowns.
+- **Kanban Board View**: Modern 3-lane board (`To Do`, `In Progress`, `Done`) with lane counters and drag-and-drop transitions. Each card is compact and features a category pill (`✈ Trip`), priority dot indicator, clamped title, location, metadata tags, and micro-action buttons (`Start →`, `✓ Done`, `←`, `↩ Reopen`). The view toggle sits on the right end of the filters bar (compact icon on mobile).
+
+**Default Sorting Order (Tomorrow Plans First)**:
+Both frontend (`TaskListComponent.tasks# Daily Organizer — Complete Documentation
+
+> Written for a frontend developer (HTML/CSS/JS + a little Angular) who wants to understand how the full project works — frontend, backend, database, and everything in between. No prior backend/API experience assumed.
+
+---
+
+## Table of Contents
+
+1. [What is this project?](#1-what-is-this-project)
+2. [The big picture: how a modern web app works](#2-the-big-picture-how-a-modern-web-app-works)
+3. [The three layers explained](#3-the-three-layers-explained)
+4. [Tech stack & why each piece exists](#4-tech-stack-why-each-piece-exists)
+5. [Project structure (annotated)](#5-project-structure-annotated)
+6. [Following a click: full data flow example](#6-following-a-click-full-data-flow-example)
+7. [Authentication explained](#7-authentication-explained)
+8. [Feature deep-dives](#8-feature-deep-dives)
+   - [8.1 My Plans (Tasks)](#81-my-plans-tasks)
+   - [8.2 Goals](#82-goals)
+   - [8.3 Daily Routine (Habits)](#83-daily-routine-habits)
+   - [8.4 Calendar](#84-calendar)
+   - [8.5 Dashboard](#85-dashboard)
+   - [8.6 Journal](#86-journal)
+   - [8.7 Projects (freelance tracker)](#87-projects-freelance-tracker)
+   - [8.8 Google Calendar integration (two-way)](#88-google-calendar-integration-two-way)
+   - [8.9 Trips (Kanban)](#89-trips-kanban)
+   - [8.10 Buy List (Kanban)](#810-buy-list-kanban)
+   - [8.11 Appearance: themes & accent colors](#811-appearance-themes-accent-colors)
+   - [8.12 Global search (Ctrl+K)](#812-global-search-ctrlk)
+   - [8.13 AI Assistant (Gemini)](#813-ai-assistant-gemini)
+   - [8.14 PWA & Mobile App Experience](#814-pwa-mobile-app-experience)
+   - [8.15 Sidebar modules](#815-sidebar-modules)
+   - [8.16 Push notification reminders](#816-push-notification-reminders)
+   - [8.17 Analytics & Retrospectives](#817-analytics-retrospectives)
+   - [8.18 Categories](#818-categories)
+   - [8.19 Authentication & Glassmorphic UI](#819-authentication--glassmorphic-ui)
+9. [Recurring patterns you'll see in the code](#9-recurring-patterns-youll-see-in-the-code)
+10. [Adding a new feature module](#10-adding-a-new-feature-module)
+11. [Running the project locally](#11-running-the-project-locally)
+12. [Concepts used in this project](#12-concepts-used-in-this-project)
+    - [12.1 Frontend (Angular) concepts](#121-frontend-angular-concepts)
+    - [12.2 Backend (NestJS) concepts](#122-backend-nestjs-concepts)
+    - [12.3 Database (Firebase) concepts](#123-database-firebase-concepts)
+    - [12.4 Cross-cutting / fullstack concepts](#124-cross-cutting-fullstack-concepts)
+13. [Glossary](#13-glossary)
+
+---
+
+<a id="1-what-is-this-project"></a>
+## 1. What is this project?
+
+### Purpose
+
+**Daily Organizer** is a single-user personal productivity app that consolidates the things you'd otherwise spread across five separate tools — a task manager, habit tracker, journal, calendar, and a freelance CRM — into one private workspace.
+
+It is **deliberately not a team / shared product**. Every record is scoped to one account: your tasks, your habits, your journal, your client projects, your payment history. There's no sharing, no workspace concept, no admin roles. This makes the data model simple (everything has a `userId` foreign key) and the privacy story easy to reason about.
+
+It is **hostable on free tiers** — Firebase Realtime Database (free up to 1 GB), Render (free backend instance), Vercel (free frontend hosting). The app is built so the same person who owns the data also runs the infrastructure.
+
+### Who this is for
+
+The original author is a freelance developer in India who wanted to:
+- Plan tasks and events alongside a calendar (without leaking personal events into a team workspace)
+- Track recurring habits with streaks
+- Reflect on each day in a private journal
+- Manage a freelance project pipeline — quotes, deadlines, payments
+- See a snapshot of "today" without opening five apps
+
+If your needs overlap, this is for you. If you need team collaboration, a different product (Notion, Asana, etc.) is a better fit.
+
+### What it does — full feature list
+
+| Module | What it does |
+|--------|------|
+| **Dashboard** | Greeting + today's snapshot: stats, schedule, goal progress, Daily Routine widget (progress ring + 30-day consistency heatmap + interactive habit checklist), and the **Daily Digest** morning/evening executive briefing bar with live indicator dot |
+| **My Plans (Tasks)** | All scheduled items with dual view modes: classic paginated **List View** or modern 3-lane **Kanban Board View** (To Do → In Progress → Done) with drag/drop & micro-actions; **Subtasks & Checklists** (`☑ 2/5`); **Smart Capture** natural-language quick add (`#trip !high`); type chips, status/priority filters |
+| **Goals** | Long-term goals → milestones → mini-goals, with auto-calculated progress %, drag-and-drop card reordering, optional link per goal (chain icon on the card), reorderable milestones, resources list, target date |
+| **Daily Routine (Habits)** | Per-weekday recurring habits with time intervals, current streak, 30-day heatmap, schedule filter chips (Every day / Weekdays / Weekends / Mon–Sun), date navigation to backfill missed days, optimistic toggle for instant UI |
+| **Journal** | One reflection entry per day, with mood emoji, title, body, streak of consecutive days journaled, calendar date-picker with entry dots, browse-past-entries list, and a "✨ Draft from my day" button where the AI writes the entry from that day's tasks (or checked habits) for review |
+| **Projects** (freelance) | Project pipeline (LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID / LOST / ON_HOLD), per-project payments, **Payment Pending filter chip**, interactive outstanding-balance stat card, deadlines, progress %, sample links, live search |
+| **Trips** | Kanban board for travel plans (Bucket List → Planning → Booked → Visited). Drag-and-drop between columns. Integrated **Trip Checklist** (`☑ 3/5`) for preparation, stay, and packing. Trips with dates auto-sync to calendar and trigger habit trip-day exclusion. Past BOOKED trips auto-promote to Visited |
+| **Buy List** | Kanban board for things to remember to buy (Want → Considering → Bought → Skipped). Drag-and-drop between columns. Viewport-height columns with internal card scrolling. Auto-stamps "bought on" date when moved to Bought |
+| **Calendar** | Monthly grid showing plans + Google Calendar events (festivals, holidays, restaurant/movie bookings) plotted by date; weekends/birthdays/holidays/leaves/✈trip overlays; day summary popup with task details. Custom month-picker dropdown lets you jump to any month/year |
+| **Categories** | User-defined color-coded labels for grouping tasks |
+| **Google Calendar sync** | Two-way: pushes app plans to your primary Google calendar, AND pulls events from all your subscribed calendars (holidays, birthdays, third-party bookings) into the app's calendar view |
+| **Profile** | Edit display name, email, password, employment + office hours, weekend days, date of birth, plus the Appearance section (theme + primary color), Sidebar Modules (choose which modules appear in the nav), and Notifications (push reminder toggle + test) |
+| **Push reminders** | Web Push notifications: an 8:00 AM nudge to check the daily routine and an 11:00 PM journal reminder sent only if that day's entry is missing — with catch-up delivery when the server was asleep at the exact minute |
+| **Themes & Appearance** | Three themes — Light, Dark, and Paper (warm cream planner look with serif type and ruled-line texture) — six selectable primary colors with per-theme shades, auto day/night switching (on by default), all persisted per device |
+| **Global search** | Ctrl+K (or the topbar magnifier) opens an overlay that searches plans, goals, trips, buy-list items, projects, and journal entries at once, grouped by module |
+| **AI Assistant** | Floating Gemini-powered chat on every screen: natural-language quick-add for plans, polished journal entries from rough notes, trip creation, trip *moves* ("move X to booked"), and Buy List items — with slash commands (/plan /journal /trip /buy) to force the target, voice input (Web Speech API), and one-tap Undo |
+| **Analytics & Retrospectives** | KPI cards, daily activity chart, Weekly Review, **Retrospective Review Mode** (Weekly & Monthly review breakdowns with category distribution and reflection metrics), routine-by-weekday and activity-mix charts |
+| **PWA & Mobile App Experience** | Installable on mobile (Add to Home screen): app icon, full-screen standalone mode, **5-tab bottom navigation bar** with raised center AI orb, **3x3 modal grid drawer** for secondary modules, and header profile avatar dropdown with quick logout |
+| **Auth** | Email/password register + login, JWT access + refresh token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism in dark mode |
+
+### How it's organized
+
+It's a **full-stack** app: there's a **frontend** (what you see in the browser), a **backend** (a separate program running on a server), and a **database** (where data is stored permanently). All three are in this repo:
+
+```
+Daily Organiser/
+├── frontend/     ← Angular app (what runs in your browser)
+├── backend/      ← NestJS API server (runs on Node.js)
+└── README.md     ← project entry doc
+```
+
+---
+
+<a id="2-the-big-picture-how-a-modern-web-app-works"></a>
+## 2. The big picture: how a modern web app works
+
+If you've only built static HTML/CSS/JS sites, the jump to "full-stack" can feel mysterious. Here's the mental model.
+
+### Three independent programs that talk to each other
+
+```
+┌──────────────────┐   HTTP requests   ┌──────────────────┐   reads/writes  ┌──────────────────┐
+│                  │ ────────────────► │                  │ ──────────────► │                  │
+│    FRONTEND      │                   │     BACKEND      │                 │     DATABASE     │
+│  (Angular app)   │                   │  (NestJS server) │                 │   (Firebase)     │
+│   in browser     │ ◄──────────────── │   on Render      │ ◄────────────── │     online       │
+│                  │   JSON responses  │                  │     records     │                  │
+└──────────────────┘                   └──────────────────┘                 └──────────────────┘
+```
+
+Each box is a **separate program**:
+
+- **Frontend** = the HTML/CSS/JS files Angular generates. Lives in the user's browser. Has no direct access to the database. Can only ask the backend for data via HTTP.
+- **Backend** = a Node.js program that runs on a server somewhere (locally for dev, Render in production). It listens for HTTP requests, validates them, reads/writes the database, and sends back JSON responses.
+- **Database** = a remote system that just stores data. Frontend never talks to it directly — only the backend has the credentials.
+
+The frontend and backend talk over **HTTP** (the same protocol your browser uses to load any web page). The backend talks to Firebase using Firebase's own SDK.
+
+### Why three layers instead of one?
+
+**Security.** If the frontend talked to the database directly, the database password would be in the browser — anyone could steal it. The backend keeps the secrets and acts as a gatekeeper.
+
+**Flexibility.** You could swap the frontend for a mobile app, or swap the database for PostgreSQL, without rewriting the other layers. The HTTP contract stays the same.
+
+**Logic.** Things like "only this user can edit this task" need to be enforced somewhere trusted. The browser can't be trusted (users can modify it), so the backend is where rules live.
+
+---
+
+<a id="3-the-three-layers-explained"></a>
+## 3. The three layers explained
+
+### HTTP: the language between frontend & backend
+
+HTTP is a simple request/response protocol. Every interaction is:
+1. The frontend sends a **request** (a verb + URL + optional body).
+2. The backend sends back a **response** (a status code + body).
+
+Common verbs:
+
+| Verb | Meaning | Example |
+|------|---------|---------|
+| `GET` | "give me this data" | `GET /api/tasks` → list all tasks |
+| `POST` | "create something new" | `POST /api/tasks` with body `{title: "Buy milk"}` |
+| `PATCH` | "update part of something" | `PATCH /api/tasks/abc123` with body `{status: "DONE"}` |
+| `DELETE` | "remove something" | `DELETE /api/tasks/abc123` |
+
+Common status codes:
+- `200` OK — request succeeded
+- `201` Created — request succeeded and made something new
+- `400` Bad Request — your request body was wrong
+- `401` Unauthorized — you're not logged in or your token is invalid
+- `403` Forbidden — you're logged in but not allowed to do this
+- `404` Not Found — the thing you asked for doesn't exist
+- `500` Server Error — backend bug
+
+The body of requests and responses is **JSON**:
+```json
+{ "id": "abc", "title": "Buy milk", "status": "DONE" }
+```
+
+JSON is just a text format that looks like a JavaScript object. Both frontend and backend can parse/serialize it.
+
+### API: a contract between frontend & backend
+
+"API" is just the **list of HTTP endpoints the backend exposes** and what each one does. For example:
+- `GET /api/habits` returns an array of habits
+- `POST /api/habits` accepts a body like `{title, weekdays, ...}` and creates one
+
+In this project, the API base URL is `http://localhost:3000/api` in dev (see `backend/src/main.ts`).
+
+### Database: where data actually lives
+
+This project uses **Firebase Realtime Database** — a hosted, JSON-tree database from Google. It's not SQL; it's just a big tree of JSON. The shape looks roughly like:
+
+```
+firebase-root/
+├── users/
+│   └── <userId>/ { email, username, passwordHash, ... }
+├── tasks/
+│   └── <taskId>/ { title, userId, status, ... }
+├── goals/
+│   └── <goalId>/ { title, userId, progress, ... }
+├── milestones/
+│   └── <milestoneId>/ { goalId, status, ... }
+├── habits/
+│   └── <habitId>/ { title, weekdays, userId, ... }
+├── habitCheckins/
+│   └── <checkinId>/ { habitId, userId, date, ... }
+└── categories/
+    └── <categoryId>/ { name, color, userId }
+```
+
+Every record has its own unique ID. Records reference each other by ID (e.g., a task has a `userId` field pointing to which user owns it).
+
+The backend uses Firebase's Admin SDK to read/write this tree. See `backend/src/prisma/firebase.service.ts` — that's the wrapper that exposes `get`, `set`, `update`, `remove`, `getList` methods used by every backend service.
+
+> **Why is the file called `prisma`?** Historical. The project originally used Prisma + PostgreSQL. When it migrated to Firebase, the folder and module names stayed for compatibility. The actual implementation is purely Firebase.
+
+---
+
+<a id="4-tech-stack-why-each-piece-exists"></a>
+## 4. Tech stack & why each piece exists
+
+### Frontend: Angular 19
+
+**Angular** is a JavaScript framework that helps build big single-page apps (SPAs). Why not just HTML/CSS/JS?
+
+| Problem | Angular's answer |
+|---------|------|
+| Sharing logic across many pages without copy-paste | **Components** — reusable building blocks (`<app-sidebar>`, `<app-modal>`) |
+| Updating the DOM when data changes | **Data binding** — `{{ variable }}` in the template updates automatically when `variable` changes |
+| Talking to a backend | **HttpClient service** — handles `fetch`/`axios`-style calls cleanly |
+| Routing without page reloads | **Router** — `/dashboard` vs `/tasks` switches without refresh |
+| Shared state between unrelated components | **Services + RxJS** — a singleton class others inject |
+| Validating forms | **Reactive Forms** — declarative form objects with validators |
+
+Specifically this project uses **standalone components** (the newer Angular 19 style — no NgModule boilerplate) and **signals** (`signal(...)`, `computed(...)`) for reactive state.
+
+### Backend: NestJS 11
+
+**NestJS** is a Node.js framework for building backend APIs. It's heavily inspired by Angular — same idea of decorators, dependency injection, modules.
+
+| Problem | NestJS answer |
+|---------|------|
+| Defining HTTP endpoints | **Controllers** with `@Get()`, `@Post()` decorators on methods |
+| Reusing business logic across controllers | **Services** — classes with `@Injectable()`, automatically wired up |
+| Validating incoming request bodies | **DTOs + class-validator** decorators (`@IsString()`, `@IsOptional()`) |
+| Organizing related code | **Modules** — `TasksModule` bundles `TasksController + TasksService` |
+| Auth & permissions | **Guards** — run before a controller method, can deny access |
+
+A typical request flow inside NestJS:
+1. HTTP request arrives at a `@Controller('xyz')`-decorated class
+2. Global `JwtAuthGuard` checks for a valid JWT in the `Authorization` header
+3. `ValidationPipe` validates the body against a DTO
+4. The matching method runs (e.g., `findAll(userId)`)
+5. It calls a `@Injectable()` service which talks to Firebase
+6. Returned value is auto-serialized to JSON and sent back
+
+### Database: Firebase Realtime Database
+
+A hosted NoSQL JSON-tree database. Pros:
+- Zero setup (no installing/running a DB server)
+- Free tier suitable for a personal app
+- Simple read/write API
+
+Cons:
+- No SQL joins — you fetch lists and filter in code
+- Lacks proper indexes — fine for small datasets, slow at scale
+- Not relational — easy to end up with inconsistent data if you're not careful
+
+For this app's scale (one user, a few hundred records), the tradeoff is fine.
+
+### Authentication: JWT (JSON Web Tokens)
+
+When a user logs in, the backend gives them a **token** (a long string). The frontend stores it and sends it with every future request. The backend verifies the token to know which user is calling.
+
+A JWT looks like:
+```
+eyJhbGciOiJIUzI1NiIs...header.eyJzdWIiOiJ1c2VyMTIz....payload.signature
+```
+
+It's three base64-encoded parts: header, payload (contains user id + expiry), and a signature. The backend can verify the signature with a secret key (`JWT_SECRET` in `.env`) and trust the payload without a database lookup.
+
+This app uses **two** tokens:
+- **Access token** — short-lived (15 min), sent on every request
+- **Refresh token** — long-lived (7 days), used only to get a new access token
+
+When the access token expires, the frontend silently calls `/api/auth/refresh` with the refresh token to get a new access token. If that fails too (refresh token also expired), the user is logged out.
+
+---
+
+<a id="5-project-structure-annotated"></a>
+## 5. Project structure (annotated)
+
+### Frontend (`frontend/src/app/`)
+
+```
+app/
+├── app.config.ts                ← bootstrap config: router + http + interceptors
+├── app.routes.ts                ← all URL → component mappings (lazy-loaded)
+├── app.component.ts             ← root component (just <router-outlet>)
+│
+├── core/                        ← cross-cutting concerns (loaded once, app-wide)
+│   ├── guards/
+│   │   ├── auth.guard.ts          ← blocks unauth users from /dashboard etc.
+│   │   └── no-auth.guard.ts       ← blocks logged-in users from /auth/login
+│   ├── interceptors/
+│   │   └── auth.interceptor.ts    ← attaches "Bearer <token>" to outgoing requests,
+│   │                                 silently refreshes on 401, redirects to login on failure
+│   ├── models/                  ← TypeScript interfaces (just type definitions)
+│   │   ├── user.model.ts
+│   │   ├── task.model.ts
+│   │   ├── goal.model.ts
+│   │   ├── habit.model.ts
+│   │   ├── journal.model.ts
+│   │   ├── project.model.ts
+│   │   ├── trip.model.ts
+│   │   ├── buy-item.model.ts
+│   │   └── category.model.ts
+│   └── services/                ← singleton classes injectable everywhere
+│       ├── auth.service.ts        ← login/register/refresh, current user signal
+│       ├── token-storage.service.ts ← localStorage wrapper for the tokens
+│       ├── theme.service.ts       ← dark/light mode toggle
+│       ├── toast.service.ts       ← in-app notification system
+│       └── google-calendar.service.ts
+│
+├── shared/                      ← reusable UI components used across features
+│   └── components/
+│       ├── layout/              ← the app shell: sidebar + topbar + <router-outlet>
+│       ├── sidebar/             ← left nav, theme toggle, user block
+│       ├── topbar/              ← optional top bar (not currently rendered)
+│       ├── modal/               ← dialog wrapper used by all forms
+│       ├── confirm-dialog/      ← "Are you sure?" reusable popup
+│       ├── toast-container/     ← renders toasts from ToastService
+│       └── category-manager/    ← category CRUD popup
+│
+└── features/                    ← one folder per page/feature
+    ├── auth/login | register/
+    ├── dashboard/               ← "Dashboard" page
+    ├── tasks/
+    │   ├── task.service.ts      ← talks to /api/tasks
+    │   ├── task-list/           ← "My Plans" page
+    │   ├── task-form/           ← form rendered inside the modal
+    │   └── task-detail/         ← /tasks/:id detail page with timer
+    ├── goals/
+    │   ├── goal.service.ts
+    │   ├── goal-list/
+    │   ├── goal-form/
+    │   └── goal-detail/         ← milestones + mini-goals UI
+    ├── habits/
+    │   ├── habit.service.ts
+    │   ├── habit-list/          ← "Daily Routine" page
+    │   └── habit-form/
+    ├── journal/
+    │   ├── journal.service.ts
+    │   └── journal-page/        ← "Journal" page (today's reflection + past entries)
+    ├── projects/
+    │   ├── project.service.ts
+    │   ├── project-list/        ← pipeline view with stats and status filter chips
+    │   ├── project-form/        ← create/edit project modal
+    │   └── project-detail/      ← project info, payments, edit, status changer
+    ├── trips/
+    │   ├── trip.service.ts
+    │   ├── trip-board/          ← Kanban board with drag-and-drop
+    │   └── trip-form/           ← create/edit/delete trip modal
+    ├── buy-list/
+    │   ├── buy-list.service.ts
+    │   ├── buy-list-board/      ← Kanban board with drag-and-drop
+    │   └── buy-list-form/       ← create/edit/delete item modal
+    ├── calendar/                ← monthly grid (renders app plans + Google events)
+    ├── categories/              ← category service only (UI is in shared/)
+    └── profile/                 ← edit profile + change password
+```
+
+Each feature folder is **self-contained**: component + service + (optional) form. The service inside each feature is what talks to the backend.
+
+### Backend (`backend/src/`)
+
+```
+src/
+├── main.ts                      ← server entry: creates app, enables CORS, listens on port 3000
+├── app.module.ts                ← root module, imports every feature module
+│
+├── auth/                        ← register/login/refresh/logout
+│   ├── auth.module.ts             ← bundles controller + service + JWT strategies
+│   ├── auth.controller.ts         ← HTTP endpoints (@Post('register'), etc.)
+│   ├── auth.service.ts            ← business logic: hash password, generate tokens
+│   ├── strategies/
+│   │   ├── jwt.strategy.ts        ← validates access tokens on every request
+│   │   └── jwt-refresh.strategy.ts ← validates refresh tokens on /auth/refresh
+│   ├── guards/                  ← JwtAuthGuard (global), JwtRefreshGuard
+│   └── dto/                     ← request body shapes (RegisterDto, LoginDto)
+│
+├── users/                       ← /api/users/profile GET/PATCH
+├── tasks/                       ← /api/tasks/* CRUD + timer endpoints
+├── goals/                       ← /api/goals/* + nested milestones + mini-goals
+├── habits/                      ← /api/habits/* + check-ins, streaks, heatmap
+├── journal/                     ← /api/journal/* — daily reflections (one entry per date)
+├── projects/                    ← /api/projects/* + nested payments (freelance tracker)
+├── trips/                       ← /api/trips/* — Kanban for travel plans + auto-syncs to calendar
+├── buy-list/                    ← /api/buy-list/* — Kanban for things to buy
+├── categories/                  ← /api/categories/* CRUD
+├── dashboard/                   ← /api/dashboard/stats|activity|calendar (aggregations)
+├── google-calendar/             ← /api/google/* OAuth + bidirectional sync
+│
+├── common/                      ← shared utilities
+│   └── decorators/
+│       ├── public.decorator.ts    ← @Public() — skip JWT guard for register/login/refresh
+│       └── current-user.decorator.ts ← @CurrentUser('id') — extract user from JWT
+│
+└── prisma/                      ← name is historical; this is the Firebase wrapper
+    ├── prisma.module.ts           ← exposes FirebaseService globally
+    └── firebase.service.ts        ← .get(), .set(), .update(), .remove(), .getList()
+```
+
+Every feature module follows the same skeleton:
+- A `XxxModule` (just wires things up)
+- A `XxxController` (HTTP routing — small file)
+- A `XxxService` (business logic + Firebase reads/writes — the meat)
+- `dto/` folder with classes describing what request bodies should look like
+
+### How the modules connect to each other
+
+Every record in this app is owned by exactly one user. Modules don't share data across users — they share **logical relationships** *within* one user's account, expressed as foreign-key IDs.
+
+#### Entity relationships (Firebase collections)
+
+```
+                            ┌─── tasks ──────────────────┐
+                            │   (My Plans)                │
+                            │   • categoryId → categories │
+                            │   • googleEventId → Google  │
+                            └─── + timer fields ──────────┘
+                                       ▲
+                                       │ rendered on
+                                       │
+   users ──────┬───────────────────► calendar (view) ◄── google events (read-only pull)
+   (root)      │                                   │
+               │                                   │
+               ├─── goals                          │
+               │     └─► milestones                │
+               │            └─► minigoals          │
+               │                                   │
+               ├─── habits                         │
+               │     └─► habitCheckins             │
+               │           (one per date)          │
+               │                                   │
+               ├─── journal                        │
+               │     (one entry per date)          │
+               │                                   │
+               ├─── projects ─► projectPayments   │
+               │     (freelance pipeline)          │
+               │                                   │
+               ├─── categories                     │
+               │     (color labels for tasks)      │
+               │                                   │
+               └─── googleAccessToken/RefreshToken │
+                     (stored on user record)       │
+                                                   │
+                            ┌──────────────────────┘
+                            ▼
+                       dashboard (view) ──── aggregates from:
+                                              tasks, goals, habits,
+                                              and reads habit$ stream
+```
+
+#### Foreign-key conventions
+
+Every child entity stores a reference to its parent as a string ID field. We use Firebase like a small relational DB without joins — we filter in JavaScript instead of using SQL.
+
+| Child | Parent reference | Joined where |
+|-------|------------------|--------------|
+| `tasks.categoryId` | `categories/<id>` | `TasksService` attaches the full category on read |
+| `tasks.googleEventId` | Google event ID | Used to dedupe Google reads + propagate updates/deletes |
+| `milestones.goalId` | `goals/<id>` | `GoalsService.findOne` joins via filter |
+| `minigoals.milestoneId` | `milestones/<id>` | Joined per-milestone inside `attachMilestones` |
+| `habitCheckins.habitId` | `habits/<id>` | `enrich(habit)` filters check-ins for streak + heatmap |
+| `journal.userId` + `journal.date` | (composite uniqueness) | Service ensures one entry per (user, date) |
+| `projectPayments.projectId` | `projects/<id>` | `enrich(project)` filters payments + computes balance |
+| `trips.taskId` | `tasks/<id>` | When a trip moves to Planning/Booked/Visited with a startDate, the trips service creates a matching `type='trip'` task and stores its ID. Calendar + habit trip-exclusion pick up that task automatically |
+| `buyItems` (no FKs) | — | Buy items are standalone — no relationships |
+
+#### What "joining" looks like in code
+
+Because Firebase has no joins, every multi-collection read fetches each collection separately and combines them in memory. Example from `HabitsService.findAll`:
+
+```ts
+const [habits, checkins] = await Promise.all([
+  this.firebase.getList('habits'),
+  this.firebase.getList('habitCheckins'),
+]);
+const userHabits = habits.filter(h => h.userId === userId && !h.archived);
+const userCheckins = checkins.filter(c => c.userId === userId);
+return userHabits.map(h => this.enrich(h, userCheckins, todayKey));
+```
+
+The `enrich()` function then walks the check-ins for each habit to compute streak + 30-day history.
+
+For a few hundred records per user this is fast (~10–50 ms). At scale you'd index in Firebase (`.indexOn` rules) or move to a relational DB.
+
+#### Views that aggregate across modules
+
+Two pages don't own their own data — they reach into multiple modules:
+
+- **Dashboard** (`/dashboard`):
+  - Calls `GET /api/dashboard/stats` (aggregates tasks + goals)
+  - Calls `TaskService.getToday()` for today's plans timeline
+  - Calls `GoalService.loadAll()` to find active goals
+  - Subscribes to `HabitService.habits$` for the Daily Routine widget (so a toggle on the habits page instantly reflects on the dashboard)
+
+- **Calendar** (`/calendar`):
+  - Calls `GET /api/dashboard/calendar?year=&month=` for the month's plans
+  - Calls `GET /api/google/events?from=&to=` for external Google events when connected
+  - Reads `userProfile` for weekend / birthday / office-hours overlays
+  - Reads localStorage for holiday / leave overrides
+
+The shared `BehaviorSubject`s inside service classes (e.g., `habits$`, `tasks$`, `projects$`, `entries$`) are the cross-module sync mechanism. Any component that subscribes sees updates from any other component that mutates via the same service.
+
+#### What is *not* connected
+
+- Tasks and habits are independent: completing a habit does not check off any task, and vice versa
+- Goals and habits are independent: a habit isn't a milestone of a goal (deliberate — keeps the schemas separate)
+- Projects and tasks are independent: a project's deliverables aren't represented as tasks (could be a future feature)
+- Journal entries aren't auto-linked to that day's tasks (also a possible future feature)
+
+This is intentional — we keep modules orthogonal so each can evolve without rippling into the others.
+
+---
+
+<a id="6-following-a-click-full-data-flow-example"></a>
+## 6. Following a click: full data flow example
+
+Let's trace **"User checks off the Wakeup habit on the dashboard"** through every layer.
+
+### Step 1 — User clicks the checkbox
+
+In the browser, the user sees this in [dashboard.component.ts](frontend/src/app/features/dashboard/dashboard.component.ts):
+```html
+<button class="th-row" (click)="toggleHabit(h)"> ... </button>
+```
+
+The `(click)` binding tells Angular: when this button is clicked, call `toggleHabit(h)` on the component class.
+
+### Step 2 — Component delegates to the service
+
+`toggleHabit()` in the dashboard component:
+```ts
+toggleHabit(h: Habit) {
+  this.habitService.toggleToday(h.id).subscribe({ ... });
+}
+```
+
+It hands off to `HabitService` — a singleton injected via `inject(HabitService)`. The service is shared by both the dashboard and the habits page; that's how the BehaviorSubject keeps them in sync.
+
+### Step 3 — Service does an optimistic update, then HTTP
+
+[habit.service.ts](frontend/src/app/features/habits/habit.service.ts):
+```ts
+toggleToday(id: string) {
+  const original = this.habits$.value.find((h) => h.id === id);
+  if (original) {
+    // Flip UI state instantly, before waiting for the server.
+    this.replaceHabit(this.optimisticToggleToday(original));
+  }
+  return this.http.post<Habit>(
+    `${this.base}/${id}/checkin?today=${this.localTodayKey()}`,
+    {}
+  ).pipe(
+    tap((u) => this.replaceHabit(u)),          // replace with server's authoritative version
+    catchError((err) => {
+      if (original) this.replaceHabit(original); // revert on failure
+      return throwError(() => err);
+    }),
+  );
+}
+```
+
+Key things happening here:
+- **Optimistic update**: the local in-memory `habits$` BehaviorSubject is flipped immediately so the UI updates the moment you click — no waiting for the server.
+- **HTTP POST**: a request is sent to `http://localhost:3000/api/habits/<id>/checkin?today=2026-05-23`.
+- **Replace**: when the server responds, the local state is replaced with the real one (in case the server computed something the optimistic update couldn't, like the streak).
+- **Revert on error**: if the network fails, the UI flips back.
+
+### Step 4 — HTTP interceptor adds the auth token
+
+Before the request actually leaves the browser, [auth.interceptor.ts](frontend/src/app/core/interceptors/auth.interceptor.ts) sees it:
+```ts
+const token = tokens.getAccessToken();
+const authReq = token
+  ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+  : req;
+return next(authReq).pipe(...);
+```
+
+So the request that actually goes out has a header:
+```
+Authorization: Bearer eyJhbGc...
+```
+
+The interceptor will also catch 401 responses and try to refresh the token automatically — see [Authentication explained](#7-authentication-explained).
+
+### Step 5 — Browser sends the request, NestJS receives it
+
+The request lands on the NestJS server. Order of processing:
+
+1. **CORS middleware** — checks the request is allowed from `http://localhost:4200`. See `app.enableCors(...)` in `main.ts`.
+2. **Global JWT guard** (`JwtAuthGuard` registered in `app.module.ts`) — verifies the `Authorization` header. It uses Passport JWT strategy to decode the token and load the user. If invalid, returns 401.
+3. **Routing** — NestJS finds the controller method matching `POST /api/habits/:id/checkin`. That's [habits.controller.ts](backend/src/habits/habits.controller.ts):
+   ```ts
+   @Post(':id/checkin')
+   checkinToday(
+     @CurrentUser('id') userId: string,
+     @Param('id') id: string,
+     @Query('today') today?: string,
+   ) {
+     return this.habitsService.toggleCheckin(userId, id, today, today);
+   }
+   ```
+4. **Decorators inject params**: `@CurrentUser('id')` extracts the user id from the JWT-validated request; `@Param('id')` reads the URL segment; `@Query('today')` reads the query string.
+5. **Delegate to service**: hands off to `HabitsService.toggleCheckin(...)`.
+
+### Step 6 — Service reads/writes Firebase
+
+[habits.service.ts](backend/src/habits/habits.service.ts):
+```ts
+async toggleCheckin(userId, habitId, date, today) {
+  await this.ensureOwnership(userId, habitId);          // 403 if user doesn't own this habit
+  const todayKey = this.resolveToday(today);
+  const targetDate = date ?? todayKey;
+  
+  const checkins = await this.firebase.getList<...>('habitCheckins');
+  const existing = checkins.find((c) =>
+    c.habitId === habitId && c.date === targetDate && c.userId === userId
+  );
+  
+  if (existing) {
+    await this.firebase.remove(`habitCheckins/${existing.id}`); // un-check
+  } else {
+    const id = randomUUID();
+    await this.firebase.ref(`habitCheckins/${id}`).set({
+      id, habitId, userId, date: targetDate, completedAt: new Date().toISOString(),
+    });
+  }
+  
+  // Re-fetch habit + checkins, compute streak/scheduled/history, return enriched object
+  const habit = await this.firebase.get(`habits/${habitId}`);
+  const fresh = (await this.firebase.getList(...)).filter((c) => c.userId === userId);
+  return this.enrich(habit, fresh, todayKey);
+}
+```
+
+`this.firebase` is the `FirebaseService` — its `.ref().set()` writes a JSON node into the Firebase Realtime Database. `getList('habitCheckins')` reads all check-ins (across all users) and we filter by `userId` in code.
+
+### Step 7 — Firebase persists the change
+
+Firebase stores the JSON tree update on its servers. From now on, this data exists forever (until deleted) and is visible to any future request from this user.
+
+### Step 8 — Response travels back
+
+The service returns the enriched habit object (habit + computed `streak`, `doneToday`, `scheduledToday`, `history[30]`). NestJS serializes it to JSON and sends it back over HTTP:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "abc-123",
+  "title": "Wakeup",
+  "doneToday": true,
+  "streak": 1,
+  ...
+}
+```
+
+### Step 9 — Frontend service receives the response
+
+Back in `habit.service.ts`, the `.tap((u) => this.replaceHabit(u))` runs. The local `habits$` BehaviorSubject emits the new value. Every component subscribed to it (the dashboard and the habits page) re-renders with the updated streak / done state.
+
+### Step 10 — User sees the result
+
+In about 200–500 ms (most of which was the network roundtrip), the UI shows:
+- Checkbox filled
+- Streak number bumped from 0 → 1
+- Toast: "Nice — 1-day streak"
+
+But thanks to the optimistic update in step 3, the checkbox actually flipped **instantly** (within ~16ms) when the click happened — the server response just confirmed it.
+
+---
+
+<a id="7-authentication-explained"></a>
+## 7. Authentication explained
+
+### Why JWT?
+
+We need a way for the backend to know **which user** is sending a request. Options:
+1. **Sessions** (server stores user-id ↔ session-id in memory/DB; browser sends a cookie). Simple but stateful — every server in a cluster needs access to the session store.
+2. **JWTs** (the user's id is encoded into a signed token; backend verifies the signature). Stateless — any server can verify it with the secret key.
+
+This app uses JWTs.
+
+### Two-token system
+
+| Token | Lifespan | Used for | Stored in |
+|-------|----------|----------|-----------|
+| Access token | 15 minutes | Every API call | `localStorage` (in browser) |
+| Refresh token | 7 days | Only for `/auth/refresh` | `localStorage` (in browser) + hashed in DB |
+
+Short-lived access tokens limit damage if one leaks. Refresh tokens are stored hashed on the backend so they can be revoked (logout invalidates them server-side).
+
+### Login flow
+
+1. User submits email + password on `/auth/login`.
+2. Frontend calls `POST /api/auth/login` with `{email, password}`.
+3. Backend (`auth.service.ts`):
+   - Looks up the user by email in Firebase
+   - Compares the password with bcrypt against the stored hash
+   - Generates two JWTs (access + refresh) signed with `JWT_SECRET` / `JWT_REFRESH_SECRET`
+   - Stores the **hashed** refresh token in Firebase
+   - Returns `{ user, accessToken, refreshToken }`
+4. Frontend stores both tokens in localStorage and sets `currentUser` signal.
+5. Router navigates to `/dashboard`.
+
+### Auto-attach token on every request
+
+The HTTP interceptor (see step 4 above) automatically reads the access token from localStorage and adds it as a header on every outgoing request. You don't have to remember to do this in each service.
+
+### Auto-refresh when access token expires
+
+The interceptor also catches 401 responses:
+
+```ts
+catchError((err: HttpErrorResponse) => {
+  if (err.status === 401 && !isRefreshing && !req.url.includes('/auth/')) {
+    isRefreshing = true;
+    return auth.refresh().pipe(
+      switchMap((res) => {                       // refresh succeeded
+        isRefreshing = false;
+        const retried = req.clone({ setHeaders: { Authorization: `Bearer ${res.accessToken}` } });
+        return next(retried);                    // retry the original request
+      }),
+      catchError((refreshErr) => {               // refresh failed
+        isRefreshing = false;
+        auth.clearSession();                      // clear tokens, redirect to /auth/login
+        return throwError(() => refreshErr);
+      }),
+    );
+  }
+  return throwError(() => err);
+});
+```
+
+So if your access token expires while you're using the app, the user never notices — the next request gets a fresh access token transparently.
+
+If even the refresh token is expired (you've been gone for a week), `auth.clearSession()` synchronously clears localStorage, resets the user signal, and navigates to `/auth/login`.
+
+### Route guards
+
+`authGuard` checks `isLoggedIn()` (just "is there a token in localStorage?") before allowing access to `/dashboard`, `/tasks`, etc. If not, redirect to `/auth/login`.
+
+`noAuthGuard` does the opposite for `/auth/*`: if you're already logged in, send you to `/dashboard`.
+
+### The `@Public()` decorator
+
+The backend's `JwtAuthGuard` is registered globally — every endpoint requires a token by default. Endpoints like `/auth/register` and `/auth/login` mark themselves `@Public()` to opt out:
+
+```ts
+@Public()
+@Post('login')
+login(@Body() dto: LoginDto) { ... }
+```
+
+The guard checks for this decorator and skips the JWT check.
+
+---
+
+<a id="8-feature-deep-dives"></a>
+## 8. Feature deep-dives
+
+) and backend (`TasksService.findAll`) prioritize what is immediately next by default:
+1. **Tomorrow's Plans (Rank 0)**: Plans due tomorrow (`dueDate === tomorrowStr`) rank at the very top, sorted by start time or newest created. This highlights preparations for tomorrow night without getting pushed down by far-off dates.
+2. **Today's Plans (Rank 1)**: Plans due today, sorted by start time or newest created.
+3. **Upcoming Plans (Rank 2)**: Plans scheduled after tomorrow, sorted chronologically (earliest first).
+4. **Overdue Active Plans (Rank 3)**: Past-due plans that are still active (not DONE), sorted chronologically.
+5. **Unscheduled Plans (Rank 4)**: Plans without a due date, sorted newest created first.
+6. **Done Plans (Rank 5)**: Completed items sink to the bottom, sorted latest completed/updated first.
 
 **Subtasks & Checklists**:
 - Plans support nested subtask checklists (`{ id, title, completed }`).
-- Checklist progress (`☑ 2/5`) renders directly on both List rows and Kanban cards.
-- Full interactive checkbox editing inside the plan form modal and plan detail views.
+- Checklist progress (`☑ 2/5`) renders directly on both List rows and Kanban cards with a vibrant green highlight when 100% completed.
+- Full interactive checklist editing inside the plan form modal and plan detail views (`/tasks/:slug`).
+
+**Real-Time Form Loading State & Feedback**:
+- **Button Loading Spinners**: Both create ("Add Plan") and update ("Update Plan") buttons feature an active spinning indicator (`.btn-spinner`) with "Saving..." / "Updating..." states, disabling while network calls are in flight.
+- **Direct Event Binding**: Submit buttons use direct `(click)="submit()"` listeners to prevent native form submission drops in mobile browsers inside modal dialogs.
+- **Input Validation**: Required fields (e.g. title) trigger `markAllAsTouched()` and immediate toast feedback via `ToastService.error` instead of silently blocking clicks.
+- **Field Sanitization**: Empty optional strings are converted to `null` on edit so NestJS DTO validation passes cleanly.
 
 **Smart Capture (Natural Language Quick Add)**:
 - Inline natural language capture bar on the plans page.
 - Type quick notes like `"Flight to Mumbai tomorrow at 6:30am #trip !high"` or `"Dinner with team on Friday 8pm"`.
 - The parser automatically extracts the plan title, plan type (`#tag`), priority (`!urgent`, `!high`, `!med`, `!low`), date, and time, instantly saving the plan without opening full modals.
 
+**Mobile Responsive Square Icons**:
+- Left-side type icons on mobile retain a strict square shape (`38px × 38px`, `aspect-ratio: 1 / 1; flex-shrink: 0; align-self: flex-start;`). They never stretch vertically into rectangles even when titles and locations wrap across multiple lines.
+
 **Backend** ([backend/src/tasks/](backend/src/tasks/)):
-- `TasksService.findAll(userId, filters)` — fetches tasks from Firebase, filters by userId, optionally by status/priority/type
-- `create/update/remove/findOne` — standard CRUD
-- `startTimer/stopTimer` — for the built-in time tracker on the detail page
+- `TasksService.findAll(userId, filters)` — fetches tasks from Firebase, filters by userId, optionally by status/priority/type, and applies tomorrow-first sorting.
+- `create/update/remove/findOne` — standard CRUD.
+- `startTimer/stopTimer` — for the built-in time tracker on the detail page.
 
 **Frontend**:
-- `TaskService` (`features/tasks/task.service.ts`) holds a `tasks$ BehaviorSubject`. Components subscribe to it.
-- `TaskListComponent` ("My Plans" page) coordinates list/board toggle, filters, search, and pagination
-- `TaskFormComponent` (rendered inside `ModalComponent`) handles create/edit with subtask checklist support
-- `TaskDetailComponent` (`/tasks/:id`) shows full info, subtasks, and a working timer
+- `TaskService` (`features/tasks/task.service.ts`) holds a `tasks$ BehaviorSubject`.
+- `TaskListComponent` ("My Plans" page) coordinates list/board toggle, filters, search, pagination, and smart capture.
+- `TaskFormComponent` (rendered inside `ModalComponent` with `@if` clean mount) handles create/edit with subtask checklist support.
+- `TaskDetailComponent` (`/tasks/:slug`) shows full info, subtasks, travel details, and a working timer.
+
+<a id="82-goals"></a>
+### 8.2 Goals
+
+A **goal** has many **milestones**, each milestone has many **mini-goals**. Progress is auto-calculated from completed milestones.
+
+**Backend data shape**:
+```
+goals/<id>      { title, userId, progress, ... }
+milestones/<id> { goalId, status, order, ... }
+minigoals/<id>  { milestoneId, goalId, status, ... }
+```
+
+This is a "flat" relational model on top of Firebase — milestones reference their parent goal by ID; we don't nest them in the JSON tree (so we can query milestones globally without loading every goal).
+
+`GoalsService.findOne()` does the join in code: fetches the goal, fetches its milestones (filter by `goalId`), and for each milestone fetches its mini-goals (filter by `milestoneId`). For 1 user with <100 goals this is fast; at scale you'd want indexes.
+
+**Progress computation**: every time a milestone is created/completed/deleted, the service recomputes `goal.progress = completed / total * 100` and writes it back.
+
+**Frontend**:
+- `GoalListComponent` — card per goal with progress bar
+- `GoalDetailComponent` — accordion of milestones, each with mini-goal checkboxes
+- Reorderable milestones via PATCH `/:goalId/milestones/reorder`
+- Resources field on each goal (free-text array)
+
+**Card reordering & links**: goal cards are drag-and-droppable on the list page (native HTML5, same pattern as the kanbans). Dropping a card onto another slots it into that position; the new sequence is written via `PATCH /goals/reorder`, which rewrites an `order` field on every goal (optimistic UI with rollback on failure). Each goal also has an optional `link` URL — shown as a chain icon in the card header that opens in a new tab without triggering the drag or the detail navigation.
+
+<a id="83-daily-routine-habits"></a>
+### 8.3 Daily Routine (Habits)
+
+The most data-heavy module — let's go through it carefully because it has streaks, heatmaps, timezones, and backfilling.
+
+#### Schema
+
+```
+habits/<id> {
+  id, title, description,
+  weekdays: [0..6],           // 0=Sun..6=Sat — which days the habit is scheduled
+  startTime, endTime,         // "HH:MM" 24h — optional time window
+  reminderEnabled: boolean,
+  icon, color,
+  archived: boolean,
+  userId, createdAt, updatedAt
+}
+
+habitCheckins/<id> {
+  id, habitId, userId,
+  date: "YYYY-MM-DD",         // one check-in per (habit, date)
+  completedAt: ISO timestamp
+}
+```
+
+A check-in is an atomic record: "user X completed habit Y on date Z". Toggling on/off creates/removes one of these. The streak and heatmap are **computed at read time** by walking through check-ins — they're never stored as fields.
+
+#### Streak computation
+
+Walk backwards from "today":
+- If the day is scheduled (its weekday is in `habit.weekdays`):
+  - If a check-in exists for that date → `streak++`
+  - If no check-in AND it's today → don't break (user hasn't checked in yet today)
+  - If no check-in AND it's a past day → break (streak ends here)
+- Stop scanning once cursor < habit.createdAt (or after 366 days as a safety cap)
+
+This gives the **current** streak, which is the number of consecutive scheduled days completed up to today.
+
+#### 30-day heatmap
+
+For each of the last 30 days, compute `{date, done, scheduled}`. The frontend renders these as small color-coded cells:
+- Dim gray = not scheduled
+- Faint red = scheduled but missed
+- Green gradient = done (intensity from light to solid based on aggregate completion %)
+
+Days **before** the habit was created are marked `scheduled: false` so they don't appear as "missed" (the user wasn't tracking yet).
+
+#### Timezones — the tricky part
+
+Firebase doesn't know about timezones. The backend originally used `new Date().toISOString().split('T')[0]` for "today" — but that's the **UTC** date. A user in India (UTC+5:30) at 12:01 AM Saturday would have the server still thinking it's Friday → habits scheduled for weekdays would appear scheduled "today" even on a Saturday morning.
+
+**Fix**: the frontend sends `?today=YYYY-MM-DD` (computed from the user's local clock) on every habit API call. The backend uses that as the reference for streak/heatmap/scheduling. Check-ins are stored under whatever date the client says it is.
+
+See `localTodayKey()` in `habit.service.ts` and `resolveToday()` in `habits.service.ts` (backend).
+
+#### Backfilling past dates
+
+The Daily Routine page has a date selector (← / → arrows) that lets you navigate back up to 29 days. When viewing a past date:
+- The checklist shows habits scheduled for that day's weekday
+- The check state comes from `habit.history[]` (the date's `done` cell)
+- Clicking a checkbox calls `toggleDate(habitId, selectedDate)` instead of `toggleToday`
+- Streak recomputes server-side; client doesn't try to predict it for past-day changes
+
+#### Optimistic updates
+
+The service flips local state synchronously before the HTTP call returns (see step 3 in the data flow walkthrough). Streak math is exact for "today" toggles (+1 or -1). For past-date toggles the streak isn't touched until the server responds (could ripple in non-obvious ways).
+
+#### Schedule filter chips
+
+The "All habits · 30-day history" section has filter chips: **All / Every day / Weekdays / Weekends** plus one chip per day (**Mon–Sun**). The named filters match exact schedule patterns; a day chip shows *any* habit whose schedule includes that day (so "Mon" surfaces Every-day habits, Weekday habits, and custom Monday habits together). Purely client-side filtering over the loaded list.
+
+<a id="84-calendar"></a>
+### 8.4 Calendar
+
+A monthly grid view. The dashboard service has `/api/dashboard/calendar?year=2026&month=5` which returns every plan with a `dueDate` overlapping that month.
+
+The frontend's `CalendarComponent` renders a 6×7 grid (Sun-Sat columns). Each day cell shows:
+- Date number
+- Office-hours overlay if it's a weekday (and not a holiday/leave)
+- Colored chips for each plan, color-coded by `type` (PLAN_TYPES constant)
+- Click a date → opens a modal with that day's full list + an "Add Plan" form
+
+Holiday and leave toggles are stored locally per date.
+
+#### Mobile layout
+
+On phones the month grid keeps full-size day blocks (~104px) and **scrolls horizontally** edge-to-edge instead of squeezing seven columns into a phone width — and on load it **auto-centers on today's weekday column** rather than opening at Sunday. The day-detail panel opens full-width.
+
+#### Month picker
+
+The month/year title in the calendar header is a clickable button. Clicking it opens a **month-picker dropdown** with:
+- Previous/next year buttons (chevrons) to navigate years
+- A 4×3 grid of month abbreviations (Jan–Dec)
+- The currently-displayed month highlighted in accent color
+
+Selecting a month jumps directly to it, reloads tasks and Google Calendar events for that month, and closes the picker. Clicking outside (the backdrop) also closes it. This avoids having to step through months one by one with the prev/next arrows.
+
+<a id="85-dashboard"></a>
+### 8.5 Dashboard
+
+The most aggregated page. It loads in parallel:
+- `GET /api/dashboard/stats` — total tasks / completed today / active goals
+- `TaskService.getToday()` — today's scheduled tasks
+- `GoalService.loadAll()` — first 4 active goals for the progress section
+- `HabitService.loadAll()` — all habits (for the Daily Routine widget)
+
+**Daily Digest (Morning & Evening Briefing)**:
+- **Header Placement**: Positioned directly in the top hero header bar next to `+ Add Plan`, keeping the layout compact and eliminating dead vertical whitespace above the dashboard.
+- **Pulse Alert Indicator**: Features an ambient glowing pulse dot alert when there are scheduled plans or pending routine habits remaining today.
+- **Collapsible 3-Card Overview**:
+  - **Today's Plans Card**: Shows scheduled tasks for today with an instant jump to My Plans (`Open My Plans →`).
+  - **Routine Habits Progress**: Interactive progress bar tracking completed habits (`5/7 (71%)`) with a shortcut to Daily Routine (`Track Habits →`).
+  - **Daily Focus Tip**: Motivational mindset quotes rotated daily to inspire focus and consistency.
+
+The Daily Routine widget on the dashboard renders:
+- **Progress ring** (SVG circle with `stroke-dasharray` animation) showing today's % completed
+- **Three pill stats**: 30-day consistency %, best current streak, total habit count
+- **Interactive checklist** — same UX as the habits page (click to toggle)
+- **30-day aggregate heatmap** — for each day, the cell color shows what % of scheduled habits got done that day. Legend bar shows the gradient.
+
+When you toggle a habit from the dashboard, the `HabitService.habits# Daily Organizer — Complete Documentation
+
+> Written for a frontend developer (HTML/CSS/JS + a little Angular) who wants to understand how the full project works — frontend, backend, database, and everything in between. No prior backend/API experience assumed.
+
+---
+
+## Table of Contents
+
+1. [What is this project?](#1-what-is-this-project)
+2. [The big picture: how a modern web app works](#2-the-big-picture-how-a-modern-web-app-works)
+3. [The three layers explained](#3-the-three-layers-explained)
+4. [Tech stack & why each piece exists](#4-tech-stack-why-each-piece-exists)
+5. [Project structure (annotated)](#5-project-structure-annotated)
+6. [Following a click: full data flow example](#6-following-a-click-full-data-flow-example)
+7. [Authentication explained](#7-authentication-explained)
+8. [Feature deep-dives](#8-feature-deep-dives)
+   - [8.1 My Plans (Tasks)](#81-my-plans-tasks)
+   - [8.2 Goals](#82-goals)
+   - [8.3 Daily Routine (Habits)](#83-daily-routine-habits)
+   - [8.4 Calendar](#84-calendar)
+   - [8.5 Dashboard](#85-dashboard)
+   - [8.6 Journal](#86-journal)
+   - [8.7 Projects (freelance tracker)](#87-projects-freelance-tracker)
+   - [8.8 Google Calendar integration (two-way)](#88-google-calendar-integration-two-way)
+   - [8.9 Trips (Kanban)](#89-trips-kanban)
+   - [8.10 Buy List (Kanban)](#810-buy-list-kanban)
+   - [8.11 Appearance: themes & accent colors](#811-appearance-themes-accent-colors)
+   - [8.12 Global search (Ctrl+K)](#812-global-search-ctrlk)
+   - [8.13 AI Assistant (Gemini)](#813-ai-assistant-gemini)
+   - [8.14 PWA & Mobile App Experience](#814-pwa-mobile-app-experience)
+   - [8.15 Sidebar modules](#815-sidebar-modules)
+   - [8.16 Push notification reminders](#816-push-notification-reminders)
+   - [8.17 Analytics & Retrospectives](#817-analytics-retrospectives)
+   - [8.18 Categories](#818-categories)
+   - [8.19 Authentication & Glassmorphic UI](#819-authentication--glassmorphic-ui)
+9. [Recurring patterns you'll see in the code](#9-recurring-patterns-youll-see-in-the-code)
+10. [Adding a new feature module](#10-adding-a-new-feature-module)
+11. [Running the project locally](#11-running-the-project-locally)
+12. [Concepts used in this project](#12-concepts-used-in-this-project)
+    - [12.1 Frontend (Angular) concepts](#121-frontend-angular-concepts)
+    - [12.2 Backend (NestJS) concepts](#122-backend-nestjs-concepts)
+    - [12.3 Database (Firebase) concepts](#123-database-firebase-concepts)
+    - [12.4 Cross-cutting / fullstack concepts](#124-cross-cutting-fullstack-concepts)
+13. [Glossary](#13-glossary)
+
+---
+
+<a id="1-what-is-this-project"></a>
+## 1. What is this project?
+
+### Purpose
+
+**Daily Organizer** is a single-user personal productivity app that consolidates the things you'd otherwise spread across five separate tools — a task manager, habit tracker, journal, calendar, and a freelance CRM — into one private workspace.
+
+It is **deliberately not a team / shared product**. Every record is scoped to one account: your tasks, your habits, your journal, your client projects, your payment history. There's no sharing, no workspace concept, no admin roles. This makes the data model simple (everything has a `userId` foreign key) and the privacy story easy to reason about.
+
+It is **hostable on free tiers** — Firebase Realtime Database (free up to 1 GB), Render (free backend instance), Vercel (free frontend hosting). The app is built so the same person who owns the data also runs the infrastructure.
+
+### Who this is for
+
+The original author is a freelance developer in India who wanted to:
+- Plan tasks and events alongside a calendar (without leaking personal events into a team workspace)
+- Track recurring habits with streaks
+- Reflect on each day in a private journal
+- Manage a freelance project pipeline — quotes, deadlines, payments
+- See a snapshot of "today" without opening five apps
+
+If your needs overlap, this is for you. If you need team collaboration, a different product (Notion, Asana, etc.) is a better fit.
+
+### What it does — full feature list
+
+| Module | What it does |
+|--------|------|
+| **Dashboard** | Greeting + today's snapshot: stats, schedule, goal progress, Daily Routine widget (progress ring + 30-day consistency heatmap + interactive habit checklist), and the **Daily Digest** morning/evening executive briefing bar with live indicator dot |
+| **My Plans (Tasks)** | All scheduled items with dual view modes: classic paginated **List View** or modern 3-lane **Kanban Board View** (To Do → In Progress → Done) with drag/drop & micro-actions; **Subtasks & Checklists** (`☑ 2/5`); **Smart Capture** natural-language quick add (`#trip !high`); type chips, status/priority filters |
+| **Goals** | Long-term goals → milestones → mini-goals, with auto-calculated progress %, drag-and-drop card reordering, optional link per goal (chain icon on the card), reorderable milestones, resources list, target date |
+| **Daily Routine (Habits)** | Per-weekday recurring habits with time intervals, current streak, 30-day heatmap, schedule filter chips (Every day / Weekdays / Weekends / Mon–Sun), date navigation to backfill missed days, optimistic toggle for instant UI |
+| **Journal** | One reflection entry per day, with mood emoji, title, body, streak of consecutive days journaled, calendar date-picker with entry dots, browse-past-entries list, and a "✨ Draft from my day" button where the AI writes the entry from that day's tasks (or checked habits) for review |
+| **Projects** (freelance) | Project pipeline (LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID / LOST / ON_HOLD), per-project payments, **Payment Pending filter chip**, interactive outstanding-balance stat card, deadlines, progress %, sample links, live search |
+| **Trips** | Kanban board for travel plans (Bucket List → Planning → Booked → Visited). Drag-and-drop between columns. Integrated **Trip Checklist** (`☑ 3/5`) for preparation, stay, and packing. Trips with dates auto-sync to calendar and trigger habit trip-day exclusion. Past BOOKED trips auto-promote to Visited |
+| **Buy List** | Kanban board for things to remember to buy (Want → Considering → Bought → Skipped). Drag-and-drop between columns. Viewport-height columns with internal card scrolling. Auto-stamps "bought on" date when moved to Bought |
+| **Calendar** | Monthly grid showing plans + Google Calendar events (festivals, holidays, restaurant/movie bookings) plotted by date; weekends/birthdays/holidays/leaves/✈trip overlays; day summary popup with task details. Custom month-picker dropdown lets you jump to any month/year |
+| **Categories** | User-defined color-coded labels for grouping tasks |
+| **Google Calendar sync** | Two-way: pushes app plans to your primary Google calendar, AND pulls events from all your subscribed calendars (holidays, birthdays, third-party bookings) into the app's calendar view |
+| **Profile** | Edit display name, email, password, employment + office hours, weekend days, date of birth, plus the Appearance section (theme + primary color), Sidebar Modules (choose which modules appear in the nav), and Notifications (push reminder toggle + test) |
+| **Push reminders** | Web Push notifications: an 8:00 AM nudge to check the daily routine and an 11:00 PM journal reminder sent only if that day's entry is missing — with catch-up delivery when the server was asleep at the exact minute |
+| **Themes & Appearance** | Three themes — Light, Dark, and Paper (warm cream planner look with serif type and ruled-line texture) — six selectable primary colors with per-theme shades, auto day/night switching (on by default), all persisted per device |
+| **Global search** | Ctrl+K (or the topbar magnifier) opens an overlay that searches plans, goals, trips, buy-list items, projects, and journal entries at once, grouped by module |
+| **AI Assistant** | Floating Gemini-powered chat on every screen: natural-language quick-add for plans, polished journal entries from rough notes, trip creation, trip *moves* ("move X to booked"), and Buy List items — with slash commands (/plan /journal /trip /buy) to force the target, voice input (Web Speech API), and one-tap Undo |
+| **Analytics & Retrospectives** | KPI cards, daily activity chart, Weekly Review, **Retrospective Review Mode** (Weekly & Monthly review breakdowns with category distribution and reflection metrics), routine-by-weekday and activity-mix charts |
+| **PWA & Mobile App Experience** | Installable on mobile (Add to Home screen): app icon, full-screen standalone mode, **5-tab bottom navigation bar** with raised center AI orb, **3x3 modal grid drawer** for secondary modules, and header profile avatar dropdown with quick logout |
+| **Auth** | Email/password register + login, JWT access + refresh token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism in dark mode |
+
+### How it's organized
+
+It's a **full-stack** app: there's a **frontend** (what you see in the browser), a **backend** (a separate program running on a server), and a **database** (where data is stored permanently). All three are in this repo:
+
+```
+Daily Organiser/
+├── frontend/     ← Angular app (what runs in your browser)
+├── backend/      ← NestJS API server (runs on Node.js)
+└── README.md     ← project entry doc
+```
+
+---
+
+<a id="2-the-big-picture-how-a-modern-web-app-works"></a>
+## 2. The big picture: how a modern web app works
+
+If you've only built static HTML/CSS/JS sites, the jump to "full-stack" can feel mysterious. Here's the mental model.
+
+### Three independent programs that talk to each other
+
+```
+┌──────────────────┐   HTTP requests   ┌──────────────────┐   reads/writes  ┌──────────────────┐
+│                  │ ────────────────► │                  │ ──────────────► │                  │
+│    FRONTEND      │                   │     BACKEND      │                 │     DATABASE     │
+│  (Angular app)   │                   │  (NestJS server) │                 │   (Firebase)     │
+│   in browser     │ ◄──────────────── │   on Render      │ ◄────────────── │     online       │
+│                  │   JSON responses  │                  │     records     │                  │
+└──────────────────┘                   └──────────────────┘                 └──────────────────┘
+```
+
+Each box is a **separate program**:
+
+- **Frontend** = the HTML/CSS/JS files Angular generates. Lives in the user's browser. Has no direct access to the database. Can only ask the backend for data via HTTP.
+- **Backend** = a Node.js program that runs on a server somewhere (locally for dev, Render in production). It listens for HTTP requests, validates them, reads/writes the database, and sends back JSON responses.
+- **Database** = a remote system that just stores data. Frontend never talks to it directly — only the backend has the credentials.
+
+The frontend and backend talk over **HTTP** (the same protocol your browser uses to load any web page). The backend talks to Firebase using Firebase's own SDK.
+
+### Why three layers instead of one?
+
+**Security.** If the frontend talked to the database directly, the database password would be in the browser — anyone could steal it. The backend keeps the secrets and acts as a gatekeeper.
+
+**Flexibility.** You could swap the frontend for a mobile app, or swap the database for PostgreSQL, without rewriting the other layers. The HTTP contract stays the same.
+
+**Logic.** Things like "only this user can edit this task" need to be enforced somewhere trusted. The browser can't be trusted (users can modify it), so the backend is where rules live.
+
+---
+
+<a id="3-the-three-layers-explained"></a>
+## 3. The three layers explained
+
+### HTTP: the language between frontend & backend
+
+HTTP is a simple request/response protocol. Every interaction is:
+1. The frontend sends a **request** (a verb + URL + optional body).
+2. The backend sends back a **response** (a status code + body).
+
+Common verbs:
+
+| Verb | Meaning | Example |
+|------|---------|---------|
+| `GET` | "give me this data" | `GET /api/tasks` → list all tasks |
+| `POST` | "create something new" | `POST /api/tasks` with body `{title: "Buy milk"}` |
+| `PATCH` | "update part of something" | `PATCH /api/tasks/abc123` with body `{status: "DONE"}` |
+| `DELETE` | "remove something" | `DELETE /api/tasks/abc123` |
+
+Common status codes:
+- `200` OK — request succeeded
+- `201` Created — request succeeded and made something new
+- `400` Bad Request — your request body was wrong
+- `401` Unauthorized — you're not logged in or your token is invalid
+- `403` Forbidden — you're logged in but not allowed to do this
+- `404` Not Found — the thing you asked for doesn't exist
+- `500` Server Error — backend bug
+
+The body of requests and responses is **JSON**:
+```json
+{ "id": "abc", "title": "Buy milk", "status": "DONE" }
+```
+
+JSON is just a text format that looks like a JavaScript object. Both frontend and backend can parse/serialize it.
+
+### API: a contract between frontend & backend
+
+"API" is just the **list of HTTP endpoints the backend exposes** and what each one does. For example:
+- `GET /api/habits` returns an array of habits
+- `POST /api/habits` accepts a body like `{title, weekdays, ...}` and creates one
+
+In this project, the API base URL is `http://localhost:3000/api` in dev (see `backend/src/main.ts`).
+
+### Database: where data actually lives
+
+This project uses **Firebase Realtime Database** — a hosted, JSON-tree database from Google. It's not SQL; it's just a big tree of JSON. The shape looks roughly like:
+
+```
+firebase-root/
+├── users/
+│   └── <userId>/ { email, username, passwordHash, ... }
+├── tasks/
+│   └── <taskId>/ { title, userId, status, ... }
+├── goals/
+│   └── <goalId>/ { title, userId, progress, ... }
+├── milestones/
+│   └── <milestoneId>/ { goalId, status, ... }
+├── habits/
+│   └── <habitId>/ { title, weekdays, userId, ... }
+├── habitCheckins/
+│   └── <checkinId>/ { habitId, userId, date, ... }
+└── categories/
+    └── <categoryId>/ { name, color, userId }
+```
+
+Every record has its own unique ID. Records reference each other by ID (e.g., a task has a `userId` field pointing to which user owns it).
+
+The backend uses Firebase's Admin SDK to read/write this tree. See `backend/src/prisma/firebase.service.ts` — that's the wrapper that exposes `get`, `set`, `update`, `remove`, `getList` methods used by every backend service.
+
+> **Why is the file called `prisma`?** Historical. The project originally used Prisma + PostgreSQL. When it migrated to Firebase, the folder and module names stayed for compatibility. The actual implementation is purely Firebase.
+
+---
+
+<a id="4-tech-stack-why-each-piece-exists"></a>
+## 4. Tech stack & why each piece exists
+
+### Frontend: Angular 19
+
+**Angular** is a JavaScript framework that helps build big single-page apps (SPAs). Why not just HTML/CSS/JS?
+
+| Problem | Angular's answer |
+|---------|------|
+| Sharing logic across many pages without copy-paste | **Components** — reusable building blocks (`<app-sidebar>`, `<app-modal>`) |
+| Updating the DOM when data changes | **Data binding** — `{{ variable }}` in the template updates automatically when `variable` changes |
+| Talking to a backend | **HttpClient service** — handles `fetch`/`axios`-style calls cleanly |
+| Routing without page reloads | **Router** — `/dashboard` vs `/tasks` switches without refresh |
+| Shared state between unrelated components | **Services + RxJS** — a singleton class others inject |
+| Validating forms | **Reactive Forms** — declarative form objects with validators |
+
+Specifically this project uses **standalone components** (the newer Angular 19 style — no NgModule boilerplate) and **signals** (`signal(...)`, `computed(...)`) for reactive state.
+
+### Backend: NestJS 11
+
+**NestJS** is a Node.js framework for building backend APIs. It's heavily inspired by Angular — same idea of decorators, dependency injection, modules.
+
+| Problem | NestJS answer |
+|---------|------|
+| Defining HTTP endpoints | **Controllers** with `@Get()`, `@Post()` decorators on methods |
+| Reusing business logic across controllers | **Services** — classes with `@Injectable()`, automatically wired up |
+| Validating incoming request bodies | **DTOs + class-validator** decorators (`@IsString()`, `@IsOptional()`) |
+| Organizing related code | **Modules** — `TasksModule` bundles `TasksController + TasksService` |
+| Auth & permissions | **Guards** — run before a controller method, can deny access |
+
+A typical request flow inside NestJS:
+1. HTTP request arrives at a `@Controller('xyz')`-decorated class
+2. Global `JwtAuthGuard` checks for a valid JWT in the `Authorization` header
+3. `ValidationPipe` validates the body against a DTO
+4. The matching method runs (e.g., `findAll(userId)`)
+5. It calls a `@Injectable()` service which talks to Firebase
+6. Returned value is auto-serialized to JSON and sent back
+
+### Database: Firebase Realtime Database
+
+A hosted NoSQL JSON-tree database. Pros:
+- Zero setup (no installing/running a DB server)
+- Free tier suitable for a personal app
+- Simple read/write API
+
+Cons:
+- No SQL joins — you fetch lists and filter in code
+- Lacks proper indexes — fine for small datasets, slow at scale
+- Not relational — easy to end up with inconsistent data if you're not careful
+
+For this app's scale (one user, a few hundred records), the tradeoff is fine.
+
+### Authentication: JWT (JSON Web Tokens)
+
+When a user logs in, the backend gives them a **token** (a long string). The frontend stores it and sends it with every future request. The backend verifies the token to know which user is calling.
+
+A JWT looks like:
+```
+eyJhbGciOiJIUzI1NiIs...header.eyJzdWIiOiJ1c2VyMTIz....payload.signature
+```
+
+It's three base64-encoded parts: header, payload (contains user id + expiry), and a signature. The backend can verify the signature with a secret key (`JWT_SECRET` in `.env`) and trust the payload without a database lookup.
+
+This app uses **two** tokens:
+- **Access token** — short-lived (15 min), sent on every request
+- **Refresh token** — long-lived (7 days), used only to get a new access token
+
+When the access token expires, the frontend silently calls `/api/auth/refresh` with the refresh token to get a new access token. If that fails too (refresh token also expired), the user is logged out.
+
+---
+
+<a id="5-project-structure-annotated"></a>
+## 5. Project structure (annotated)
+
+### Frontend (`frontend/src/app/`)
+
+```
+app/
+├── app.config.ts                ← bootstrap config: router + http + interceptors
+├── app.routes.ts                ← all URL → component mappings (lazy-loaded)
+├── app.component.ts             ← root component (just <router-outlet>)
+│
+├── core/                        ← cross-cutting concerns (loaded once, app-wide)
+│   ├── guards/
+│   │   ├── auth.guard.ts          ← blocks unauth users from /dashboard etc.
+│   │   └── no-auth.guard.ts       ← blocks logged-in users from /auth/login
+│   ├── interceptors/
+│   │   └── auth.interceptor.ts    ← attaches "Bearer <token>" to outgoing requests,
+│   │                                 silently refreshes on 401, redirects to login on failure
+│   ├── models/                  ← TypeScript interfaces (just type definitions)
+│   │   ├── user.model.ts
+│   │   ├── task.model.ts
+│   │   ├── goal.model.ts
+│   │   ├── habit.model.ts
+│   │   ├── journal.model.ts
+│   │   ├── project.model.ts
+│   │   ├── trip.model.ts
+│   │   ├── buy-item.model.ts
+│   │   └── category.model.ts
+│   └── services/                ← singleton classes injectable everywhere
+│       ├── auth.service.ts        ← login/register/refresh, current user signal
+│       ├── token-storage.service.ts ← localStorage wrapper for the tokens
+│       ├── theme.service.ts       ← dark/light mode toggle
+│       ├── toast.service.ts       ← in-app notification system
+│       └── google-calendar.service.ts
+│
+├── shared/                      ← reusable UI components used across features
+│   └── components/
+│       ├── layout/              ← the app shell: sidebar + topbar + <router-outlet>
+│       ├── sidebar/             ← left nav, theme toggle, user block
+│       ├── topbar/              ← optional top bar (not currently rendered)
+│       ├── modal/               ← dialog wrapper used by all forms
+│       ├── confirm-dialog/      ← "Are you sure?" reusable popup
+│       ├── toast-container/     ← renders toasts from ToastService
+│       └── category-manager/    ← category CRUD popup
+│
+└── features/                    ← one folder per page/feature
+    ├── auth/login | register/
+    ├── dashboard/               ← "Dashboard" page
+    ├── tasks/
+    │   ├── task.service.ts      ← talks to /api/tasks
+    │   ├── task-list/           ← "My Plans" page
+    │   ├── task-form/           ← form rendered inside the modal
+    │   └── task-detail/         ← /tasks/:id detail page with timer
+    ├── goals/
+    │   ├── goal.service.ts
+    │   ├── goal-list/
+    │   ├── goal-form/
+    │   └── goal-detail/         ← milestones + mini-goals UI
+    ├── habits/
+    │   ├── habit.service.ts
+    │   ├── habit-list/          ← "Daily Routine" page
+    │   └── habit-form/
+    ├── journal/
+    │   ├── journal.service.ts
+    │   └── journal-page/        ← "Journal" page (today's reflection + past entries)
+    ├── projects/
+    │   ├── project.service.ts
+    │   ├── project-list/        ← pipeline view with stats and status filter chips
+    │   ├── project-form/        ← create/edit project modal
+    │   └── project-detail/      ← project info, payments, edit, status changer
+    ├── trips/
+    │   ├── trip.service.ts
+    │   ├── trip-board/          ← Kanban board with drag-and-drop
+    │   └── trip-form/           ← create/edit/delete trip modal
+    ├── buy-list/
+    │   ├── buy-list.service.ts
+    │   ├── buy-list-board/      ← Kanban board with drag-and-drop
+    │   └── buy-list-form/       ← create/edit/delete item modal
+    ├── calendar/                ← monthly grid (renders app plans + Google events)
+    ├── categories/              ← category service only (UI is in shared/)
+    └── profile/                 ← edit profile + change password
+```
+
+Each feature folder is **self-contained**: component + service + (optional) form. The service inside each feature is what talks to the backend.
+
+### Backend (`backend/src/`)
+
+```
+src/
+├── main.ts                      ← server entry: creates app, enables CORS, listens on port 3000
+├── app.module.ts                ← root module, imports every feature module
+│
+├── auth/                        ← register/login/refresh/logout
+│   ├── auth.module.ts             ← bundles controller + service + JWT strategies
+│   ├── auth.controller.ts         ← HTTP endpoints (@Post('register'), etc.)
+│   ├── auth.service.ts            ← business logic: hash password, generate tokens
+│   ├── strategies/
+│   │   ├── jwt.strategy.ts        ← validates access tokens on every request
+│   │   └── jwt-refresh.strategy.ts ← validates refresh tokens on /auth/refresh
+│   ├── guards/                  ← JwtAuthGuard (global), JwtRefreshGuard
+│   └── dto/                     ← request body shapes (RegisterDto, LoginDto)
+│
+├── users/                       ← /api/users/profile GET/PATCH
+├── tasks/                       ← /api/tasks/* CRUD + timer endpoints
+├── goals/                       ← /api/goals/* + nested milestones + mini-goals
+├── habits/                      ← /api/habits/* + check-ins, streaks, heatmap
+├── journal/                     ← /api/journal/* — daily reflections (one entry per date)
+├── projects/                    ← /api/projects/* + nested payments (freelance tracker)
+├── trips/                       ← /api/trips/* — Kanban for travel plans + auto-syncs to calendar
+├── buy-list/                    ← /api/buy-list/* — Kanban for things to buy
+├── categories/                  ← /api/categories/* CRUD
+├── dashboard/                   ← /api/dashboard/stats|activity|calendar (aggregations)
+├── google-calendar/             ← /api/google/* OAuth + bidirectional sync
+│
+├── common/                      ← shared utilities
+│   └── decorators/
+│       ├── public.decorator.ts    ← @Public() — skip JWT guard for register/login/refresh
+│       └── current-user.decorator.ts ← @CurrentUser('id') — extract user from JWT
+│
+└── prisma/                      ← name is historical; this is the Firebase wrapper
+    ├── prisma.module.ts           ← exposes FirebaseService globally
+    └── firebase.service.ts        ← .get(), .set(), .update(), .remove(), .getList()
+```
+
+Every feature module follows the same skeleton:
+- A `XxxModule` (just wires things up)
+- A `XxxController` (HTTP routing — small file)
+- A `XxxService` (business logic + Firebase reads/writes — the meat)
+- `dto/` folder with classes describing what request bodies should look like
+
+### How the modules connect to each other
+
+Every record in this app is owned by exactly one user. Modules don't share data across users — they share **logical relationships** *within* one user's account, expressed as foreign-key IDs.
+
+#### Entity relationships (Firebase collections)
+
+```
+                            ┌─── tasks ──────────────────┐
+                            │   (My Plans)                │
+                            │   • categoryId → categories │
+                            │   • googleEventId → Google  │
+                            └─── + timer fields ──────────┘
+                                       ▲
+                                       │ rendered on
+                                       │
+   users ──────┬───────────────────► calendar (view) ◄── google events (read-only pull)
+   (root)      │                                   │
+               │                                   │
+               ├─── goals                          │
+               │     └─► milestones                │
+               │            └─► minigoals          │
+               │                                   │
+               ├─── habits                         │
+               │     └─► habitCheckins             │
+               │           (one per date)          │
+               │                                   │
+               ├─── journal                        │
+               │     (one entry per date)          │
+               │                                   │
+               ├─── projects ─► projectPayments   │
+               │     (freelance pipeline)          │
+               │                                   │
+               ├─── categories                     │
+               │     (color labels for tasks)      │
+               │                                   │
+               └─── googleAccessToken/RefreshToken │
+                     (stored on user record)       │
+                                                   │
+                            ┌──────────────────────┘
+                            ▼
+                       dashboard (view) ──── aggregates from:
+                                              tasks, goals, habits,
+                                              and reads habit$ stream
+```
+
+#### Foreign-key conventions
+
+Every child entity stores a reference to its parent as a string ID field. We use Firebase like a small relational DB without joins — we filter in JavaScript instead of using SQL.
+
+| Child | Parent reference | Joined where |
+|-------|------------------|--------------|
+| `tasks.categoryId` | `categories/<id>` | `TasksService` attaches the full category on read |
+| `tasks.googleEventId` | Google event ID | Used to dedupe Google reads + propagate updates/deletes |
+| `milestones.goalId` | `goals/<id>` | `GoalsService.findOne` joins via filter |
+| `minigoals.milestoneId` | `milestones/<id>` | Joined per-milestone inside `attachMilestones` |
+| `habitCheckins.habitId` | `habits/<id>` | `enrich(habit)` filters check-ins for streak + heatmap |
+| `journal.userId` + `journal.date` | (composite uniqueness) | Service ensures one entry per (user, date) |
+| `projectPayments.projectId` | `projects/<id>` | `enrich(project)` filters payments + computes balance |
+| `trips.taskId` | `tasks/<id>` | When a trip moves to Planning/Booked/Visited with a startDate, the trips service creates a matching `type='trip'` task and stores its ID. Calendar + habit trip-exclusion pick up that task automatically |
+| `buyItems` (no FKs) | — | Buy items are standalone — no relationships |
+
+#### What "joining" looks like in code
+
+Because Firebase has no joins, every multi-collection read fetches each collection separately and combines them in memory. Example from `HabitsService.findAll`:
+
+```ts
+const [habits, checkins] = await Promise.all([
+  this.firebase.getList('habits'),
+  this.firebase.getList('habitCheckins'),
+]);
+const userHabits = habits.filter(h => h.userId === userId && !h.archived);
+const userCheckins = checkins.filter(c => c.userId === userId);
+return userHabits.map(h => this.enrich(h, userCheckins, todayKey));
+```
+
+The `enrich()` function then walks the check-ins for each habit to compute streak + 30-day history.
+
+For a few hundred records per user this is fast (~10–50 ms). At scale you'd index in Firebase (`.indexOn` rules) or move to a relational DB.
+
+#### Views that aggregate across modules
+
+Two pages don't own their own data — they reach into multiple modules:
+
+- **Dashboard** (`/dashboard`):
+  - Calls `GET /api/dashboard/stats` (aggregates tasks + goals)
+  - Calls `TaskService.getToday()` for today's plans timeline
+  - Calls `GoalService.loadAll()` to find active goals
+  - Subscribes to `HabitService.habits$` for the Daily Routine widget (so a toggle on the habits page instantly reflects on the dashboard)
+
+- **Calendar** (`/calendar`):
+  - Calls `GET /api/dashboard/calendar?year=&month=` for the month's plans
+  - Calls `GET /api/google/events?from=&to=` for external Google events when connected
+  - Reads `userProfile` for weekend / birthday / office-hours overlays
+  - Reads localStorage for holiday / leave overrides
+
+The shared `BehaviorSubject`s inside service classes (e.g., `habits$`, `tasks$`, `projects$`, `entries$`) are the cross-module sync mechanism. Any component that subscribes sees updates from any other component that mutates via the same service.
+
+#### What is *not* connected
+
+- Tasks and habits are independent: completing a habit does not check off any task, and vice versa
+- Goals and habits are independent: a habit isn't a milestone of a goal (deliberate — keeps the schemas separate)
+- Projects and tasks are independent: a project's deliverables aren't represented as tasks (could be a future feature)
+- Journal entries aren't auto-linked to that day's tasks (also a possible future feature)
+
+This is intentional — we keep modules orthogonal so each can evolve without rippling into the others.
+
+---
+
+<a id="6-following-a-click-full-data-flow-example"></a>
+## 6. Following a click: full data flow example
+
+Let's trace **"User checks off the Wakeup habit on the dashboard"** through every layer.
+
+### Step 1 — User clicks the checkbox
+
+In the browser, the user sees this in [dashboard.component.ts](frontend/src/app/features/dashboard/dashboard.component.ts):
+```html
+<button class="th-row" (click)="toggleHabit(h)"> ... </button>
+```
+
+The `(click)` binding tells Angular: when this button is clicked, call `toggleHabit(h)` on the component class.
+
+### Step 2 — Component delegates to the service
+
+`toggleHabit()` in the dashboard component:
+```ts
+toggleHabit(h: Habit) {
+  this.habitService.toggleToday(h.id).subscribe({ ... });
+}
+```
+
+It hands off to `HabitService` — a singleton injected via `inject(HabitService)`. The service is shared by both the dashboard and the habits page; that's how the BehaviorSubject keeps them in sync.
+
+### Step 3 — Service does an optimistic update, then HTTP
+
+[habit.service.ts](frontend/src/app/features/habits/habit.service.ts):
+```ts
+toggleToday(id: string) {
+  const original = this.habits$.value.find((h) => h.id === id);
+  if (original) {
+    // Flip UI state instantly, before waiting for the server.
+    this.replaceHabit(this.optimisticToggleToday(original));
+  }
+  return this.http.post<Habit>(
+    `${this.base}/${id}/checkin?today=${this.localTodayKey()}`,
+    {}
+  ).pipe(
+    tap((u) => this.replaceHabit(u)),          // replace with server's authoritative version
+    catchError((err) => {
+      if (original) this.replaceHabit(original); // revert on failure
+      return throwError(() => err);
+    }),
+  );
+}
+```
+
+Key things happening here:
+- **Optimistic update**: the local in-memory `habits$` BehaviorSubject is flipped immediately so the UI updates the moment you click — no waiting for the server.
+- **HTTP POST**: a request is sent to `http://localhost:3000/api/habits/<id>/checkin?today=2026-05-23`.
+- **Replace**: when the server responds, the local state is replaced with the real one (in case the server computed something the optimistic update couldn't, like the streak).
+- **Revert on error**: if the network fails, the UI flips back.
+
+### Step 4 — HTTP interceptor adds the auth token
+
+Before the request actually leaves the browser, [auth.interceptor.ts](frontend/src/app/core/interceptors/auth.interceptor.ts) sees it:
+```ts
+const token = tokens.getAccessToken();
+const authReq = token
+  ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+  : req;
+return next(authReq).pipe(...);
+```
+
+So the request that actually goes out has a header:
+```
+Authorization: Bearer eyJhbGc...
+```
+
+The interceptor will also catch 401 responses and try to refresh the token automatically — see [Authentication explained](#7-authentication-explained).
+
+### Step 5 — Browser sends the request, NestJS receives it
+
+The request lands on the NestJS server. Order of processing:
+
+1. **CORS middleware** — checks the request is allowed from `http://localhost:4200`. See `app.enableCors(...)` in `main.ts`.
+2. **Global JWT guard** (`JwtAuthGuard` registered in `app.module.ts`) — verifies the `Authorization` header. It uses Passport JWT strategy to decode the token and load the user. If invalid, returns 401.
+3. **Routing** — NestJS finds the controller method matching `POST /api/habits/:id/checkin`. That's [habits.controller.ts](backend/src/habits/habits.controller.ts):
+   ```ts
+   @Post(':id/checkin')
+   checkinToday(
+     @CurrentUser('id') userId: string,
+     @Param('id') id: string,
+     @Query('today') today?: string,
+   ) {
+     return this.habitsService.toggleCheckin(userId, id, today, today);
+   }
+   ```
+4. **Decorators inject params**: `@CurrentUser('id')` extracts the user id from the JWT-validated request; `@Param('id')` reads the URL segment; `@Query('today')` reads the query string.
+5. **Delegate to service**: hands off to `HabitsService.toggleCheckin(...)`.
+
+### Step 6 — Service reads/writes Firebase
+
+[habits.service.ts](backend/src/habits/habits.service.ts):
+```ts
+async toggleCheckin(userId, habitId, date, today) {
+  await this.ensureOwnership(userId, habitId);          // 403 if user doesn't own this habit
+  const todayKey = this.resolveToday(today);
+  const targetDate = date ?? todayKey;
+  
+  const checkins = await this.firebase.getList<...>('habitCheckins');
+  const existing = checkins.find((c) =>
+    c.habitId === habitId && c.date === targetDate && c.userId === userId
+  );
+  
+  if (existing) {
+    await this.firebase.remove(`habitCheckins/${existing.id}`); // un-check
+  } else {
+    const id = randomUUID();
+    await this.firebase.ref(`habitCheckins/${id}`).set({
+      id, habitId, userId, date: targetDate, completedAt: new Date().toISOString(),
+    });
+  }
+  
+  // Re-fetch habit + checkins, compute streak/scheduled/history, return enriched object
+  const habit = await this.firebase.get(`habits/${habitId}`);
+  const fresh = (await this.firebase.getList(...)).filter((c) => c.userId === userId);
+  return this.enrich(habit, fresh, todayKey);
+}
+```
+
+`this.firebase` is the `FirebaseService` — its `.ref().set()` writes a JSON node into the Firebase Realtime Database. `getList('habitCheckins')` reads all check-ins (across all users) and we filter by `userId` in code.
+
+### Step 7 — Firebase persists the change
+
+Firebase stores the JSON tree update on its servers. From now on, this data exists forever (until deleted) and is visible to any future request from this user.
+
+### Step 8 — Response travels back
+
+The service returns the enriched habit object (habit + computed `streak`, `doneToday`, `scheduledToday`, `history[30]`). NestJS serializes it to JSON and sends it back over HTTP:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "abc-123",
+  "title": "Wakeup",
+  "doneToday": true,
+  "streak": 1,
+  ...
+}
+```
+
+### Step 9 — Frontend service receives the response
+
+Back in `habit.service.ts`, the `.tap((u) => this.replaceHabit(u))` runs. The local `habits$` BehaviorSubject emits the new value. Every component subscribed to it (the dashboard and the habits page) re-renders with the updated streak / done state.
+
+### Step 10 — User sees the result
+
+In about 200–500 ms (most of which was the network roundtrip), the UI shows:
+- Checkbox filled
+- Streak number bumped from 0 → 1
+- Toast: "Nice — 1-day streak"
+
+But thanks to the optimistic update in step 3, the checkbox actually flipped **instantly** (within ~16ms) when the click happened — the server response just confirmed it.
+
+---
+
+<a id="7-authentication-explained"></a>
+## 7. Authentication explained
+
+### Why JWT?
+
+We need a way for the backend to know **which user** is sending a request. Options:
+1. **Sessions** (server stores user-id ↔ session-id in memory/DB; browser sends a cookie). Simple but stateful — every server in a cluster needs access to the session store.
+2. **JWTs** (the user's id is encoded into a signed token; backend verifies the signature). Stateless — any server can verify it with the secret key.
+
+This app uses JWTs.
+
+### Two-token system
+
+| Token | Lifespan | Used for | Stored in |
+|-------|----------|----------|-----------|
+| Access token | 15 minutes | Every API call | `localStorage` (in browser) |
+| Refresh token | 7 days | Only for `/auth/refresh` | `localStorage` (in browser) + hashed in DB |
+
+Short-lived access tokens limit damage if one leaks. Refresh tokens are stored hashed on the backend so they can be revoked (logout invalidates them server-side).
+
+### Login flow
+
+1. User submits email + password on `/auth/login`.
+2. Frontend calls `POST /api/auth/login` with `{email, password}`.
+3. Backend (`auth.service.ts`):
+   - Looks up the user by email in Firebase
+   - Compares the password with bcrypt against the stored hash
+   - Generates two JWTs (access + refresh) signed with `JWT_SECRET` / `JWT_REFRESH_SECRET`
+   - Stores the **hashed** refresh token in Firebase
+   - Returns `{ user, accessToken, refreshToken }`
+4. Frontend stores both tokens in localStorage and sets `currentUser` signal.
+5. Router navigates to `/dashboard`.
+
+### Auto-attach token on every request
+
+The HTTP interceptor (see step 4 above) automatically reads the access token from localStorage and adds it as a header on every outgoing request. You don't have to remember to do this in each service.
+
+### Auto-refresh when access token expires
+
+The interceptor also catches 401 responses:
+
+```ts
+catchError((err: HttpErrorResponse) => {
+  if (err.status === 401 && !isRefreshing && !req.url.includes('/auth/')) {
+    isRefreshing = true;
+    return auth.refresh().pipe(
+      switchMap((res) => {                       // refresh succeeded
+        isRefreshing = false;
+        const retried = req.clone({ setHeaders: { Authorization: `Bearer ${res.accessToken}` } });
+        return next(retried);                    // retry the original request
+      }),
+      catchError((refreshErr) => {               // refresh failed
+        isRefreshing = false;
+        auth.clearSession();                      // clear tokens, redirect to /auth/login
+        return throwError(() => refreshErr);
+      }),
+    );
+  }
+  return throwError(() => err);
+});
+```
+
+So if your access token expires while you're using the app, the user never notices — the next request gets a fresh access token transparently.
+
+If even the refresh token is expired (you've been gone for a week), `auth.clearSession()` synchronously clears localStorage, resets the user signal, and navigates to `/auth/login`.
+
+### Route guards
+
+`authGuard` checks `isLoggedIn()` (just "is there a token in localStorage?") before allowing access to `/dashboard`, `/tasks`, etc. If not, redirect to `/auth/login`.
+
+`noAuthGuard` does the opposite for `/auth/*`: if you're already logged in, send you to `/dashboard`.
+
+### The `@Public()` decorator
+
+The backend's `JwtAuthGuard` is registered globally — every endpoint requires a token by default. Endpoints like `/auth/register` and `/auth/login` mark themselves `@Public()` to opt out:
+
+```ts
+@Public()
+@Post('login')
+login(@Body() dto: LoginDto) { ... }
+```
+
+The guard checks for this decorator and skips the JWT check.
+
+---
+
+<a id="8-feature-deep-dives"></a>
+## 8. Feature deep-dives
+
+<a id="81-my-plans-tasks"></a>
+### 8.1 My Plans (Tasks)
+
+A "plan" is the universal scheduling entity in Daily Organizer — it represents any scheduled activity: general task, trip, train journey, dinner reservation, meeting, event, reminder, casual outing, health appointment, or celebration. They all share one flexible schema with a `type` field. The complete type list with custom duotone icons and theme-adaptive colors lives in the `PLAN_TYPES` constant (`core/models/task.model.ts`); the backend stores `type` as a free string, so adding or styling a type is seamlessly picked up by chips, lists, boards, the dashboard, and the calendar.
+
+**10 Distinct Plan Types**:
+- **Task** (✓ Blue `#3b82f6`): General to-dos, coding sprints, work deliverables.
+- **Trip** (✈ Green `#10b981`): Multi-day travel getaways and vacations (auto-syncs to Calendar).
+- **Journey** (🚆 Indigo `#6366f1`): Transit, train rides, flights with departure station & train numbers.
+- **Food** (🍽 Amber `#f59e0b`): Lunches, dinners, reservations, food orders.
+- **Meeting** (👥 Purple `#8b5cf6`): Zoom/Google Meet calls, client check-ins with meeting links.
+- **Event** (🎟 Teal `#14b8a6`): Conferences, community days, ticketed summits.
+- **Reminder** (🔔 Yellow `#eab308`): Time-sensitive quick nudges.
+- **Outing** (🎡 Pink `#ec4899`): Movies, theater shows, weekend hangouts.
+- **Health** (🩺 Cyan `#06b6d4`): Gym workouts, doctor appointments, meditation.
+- **Celebration** (🎉 Rose `#f43f5e`): Birthdays, anniversaries, party milestones.
+
+**Dual View Modes (List vs. Kanban Board)**:
+- **List View**: Classic paginated table view (15 per page) with priority badges, checklist counters, type chips, and inline status/priority dropdowns.
+- **Kanban Board View**: Modern 3-lane board (`To Do`, `In Progress`, `Done`) with lane counters and drag-and-drop transitions. Each card is compact and features a category pill (`✈ Trip`), priority dot indicator, clamped title, location, metadata tags, and micro-action buttons (`Start →`, `✓ Done`, `←`, `↩ Reopen`). The view toggle sits on the right end of the filters bar (compact icon on mobile).
+
+**Default Sorting Order (Tomorrow Plans First)**:
+Both frontend (`TaskListComponent.tasks# Daily Organizer — Complete Documentation
+
+> Written for a frontend developer (HTML/CSS/JS + a little Angular) who wants to understand how the full project works — frontend, backend, database, and everything in between. No prior backend/API experience assumed.
+
+---
+
+## Table of Contents
+
+1. [What is this project?](#1-what-is-this-project)
+2. [The big picture: how a modern web app works](#2-the-big-picture-how-a-modern-web-app-works)
+3. [The three layers explained](#3-the-three-layers-explained)
+4. [Tech stack & why each piece exists](#4-tech-stack-why-each-piece-exists)
+5. [Project structure (annotated)](#5-project-structure-annotated)
+6. [Following a click: full data flow example](#6-following-a-click-full-data-flow-example)
+7. [Authentication explained](#7-authentication-explained)
+8. [Feature deep-dives](#8-feature-deep-dives)
+   - [8.1 My Plans (Tasks)](#81-my-plans-tasks)
+   - [8.2 Goals](#82-goals)
+   - [8.3 Daily Routine (Habits)](#83-daily-routine-habits)
+   - [8.4 Calendar](#84-calendar)
+   - [8.5 Dashboard](#85-dashboard)
+   - [8.6 Journal](#86-journal)
+   - [8.7 Projects (freelance tracker)](#87-projects-freelance-tracker)
+   - [8.8 Google Calendar integration (two-way)](#88-google-calendar-integration-two-way)
+   - [8.9 Trips (Kanban)](#89-trips-kanban)
+   - [8.10 Buy List (Kanban)](#810-buy-list-kanban)
+   - [8.11 Appearance: themes & accent colors](#811-appearance-themes-accent-colors)
+   - [8.12 Global search (Ctrl+K)](#812-global-search-ctrlk)
+   - [8.13 AI Assistant (Gemini)](#813-ai-assistant-gemini)
+   - [8.14 PWA & Mobile App Experience](#814-pwa-mobile-app-experience)
+   - [8.15 Sidebar modules](#815-sidebar-modules)
+   - [8.16 Push notification reminders](#816-push-notification-reminders)
+   - [8.17 Analytics & Retrospectives](#817-analytics-retrospectives)
+   - [8.18 Categories](#818-categories)
+   - [8.19 Authentication & Glassmorphic UI](#819-authentication--glassmorphic-ui)
+9. [Recurring patterns you'll see in the code](#9-recurring-patterns-youll-see-in-the-code)
+10. [Adding a new feature module](#10-adding-a-new-feature-module)
+11. [Running the project locally](#11-running-the-project-locally)
+12. [Concepts used in this project](#12-concepts-used-in-this-project)
+    - [12.1 Frontend (Angular) concepts](#121-frontend-angular-concepts)
+    - [12.2 Backend (NestJS) concepts](#122-backend-nestjs-concepts)
+    - [12.3 Database (Firebase) concepts](#123-database-firebase-concepts)
+    - [12.4 Cross-cutting / fullstack concepts](#124-cross-cutting-fullstack-concepts)
+13. [Glossary](#13-glossary)
+
+---
+
+<a id="1-what-is-this-project"></a>
+## 1. What is this project?
+
+### Purpose
+
+**Daily Organizer** is a single-user personal productivity app that consolidates the things you'd otherwise spread across five separate tools — a task manager, habit tracker, journal, calendar, and a freelance CRM — into one private workspace.
+
+It is **deliberately not a team / shared product**. Every record is scoped to one account: your tasks, your habits, your journal, your client projects, your payment history. There's no sharing, no workspace concept, no admin roles. This makes the data model simple (everything has a `userId` foreign key) and the privacy story easy to reason about.
+
+It is **hostable on free tiers** — Firebase Realtime Database (free up to 1 GB), Render (free backend instance), Vercel (free frontend hosting). The app is built so the same person who owns the data also runs the infrastructure.
+
+### Who this is for
+
+The original author is a freelance developer in India who wanted to:
+- Plan tasks and events alongside a calendar (without leaking personal events into a team workspace)
+- Track recurring habits with streaks
+- Reflect on each day in a private journal
+- Manage a freelance project pipeline — quotes, deadlines, payments
+- See a snapshot of "today" without opening five apps
+
+If your needs overlap, this is for you. If you need team collaboration, a different product (Notion, Asana, etc.) is a better fit.
+
+### What it does — full feature list
+
+| Module | What it does |
+|--------|------|
+| **Dashboard** | Greeting + today's snapshot: stats, schedule, goal progress, Daily Routine widget (progress ring + 30-day consistency heatmap + interactive habit checklist), and the **Daily Digest** morning/evening executive briefing bar with live indicator dot |
+| **My Plans (Tasks)** | All scheduled items with dual view modes: classic paginated **List View** or modern 3-lane **Kanban Board View** (To Do → In Progress → Done) with drag/drop & micro-actions; **Subtasks & Checklists** (`☑ 2/5`); **Smart Capture** natural-language quick add (`#trip !high`); type chips, status/priority filters |
+| **Goals** | Long-term goals → milestones → mini-goals, with auto-calculated progress %, drag-and-drop card reordering, optional link per goal (chain icon on the card), reorderable milestones, resources list, target date |
+| **Daily Routine (Habits)** | Per-weekday recurring habits with time intervals, current streak, 30-day heatmap, schedule filter chips (Every day / Weekdays / Weekends / Mon–Sun), date navigation to backfill missed days, optimistic toggle for instant UI |
+| **Journal** | One reflection entry per day, with mood emoji, title, body, streak of consecutive days journaled, calendar date-picker with entry dots, browse-past-entries list, and a "✨ Draft from my day" button where the AI writes the entry from that day's tasks (or checked habits) for review |
+| **Projects** (freelance) | Project pipeline (LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID / LOST / ON_HOLD), per-project payments, **Payment Pending filter chip**, interactive outstanding-balance stat card, deadlines, progress %, sample links, live search |
+| **Trips** | Kanban board for travel plans (Bucket List → Planning → Booked → Visited). Drag-and-drop between columns. Integrated **Trip Checklist** (`☑ 3/5`) for preparation, stay, and packing. Trips with dates auto-sync to calendar and trigger habit trip-day exclusion. Past BOOKED trips auto-promote to Visited |
+| **Buy List** | Kanban board for things to remember to buy (Want → Considering → Bought → Skipped). Drag-and-drop between columns. Viewport-height columns with internal card scrolling. Auto-stamps "bought on" date when moved to Bought |
+| **Calendar** | Monthly grid showing plans + Google Calendar events (festivals, holidays, restaurant/movie bookings) plotted by date; weekends/birthdays/holidays/leaves/✈trip overlays; day summary popup with task details. Custom month-picker dropdown lets you jump to any month/year |
+| **Categories** | User-defined color-coded labels for grouping tasks |
+| **Google Calendar sync** | Two-way: pushes app plans to your primary Google calendar, AND pulls events from all your subscribed calendars (holidays, birthdays, third-party bookings) into the app's calendar view |
+| **Profile** | Edit display name, email, password, employment + office hours, weekend days, date of birth, plus the Appearance section (theme + primary color), Sidebar Modules (choose which modules appear in the nav), and Notifications (push reminder toggle + test) |
+| **Push reminders** | Web Push notifications: an 8:00 AM nudge to check the daily routine and an 11:00 PM journal reminder sent only if that day's entry is missing — with catch-up delivery when the server was asleep at the exact minute |
+| **Themes & Appearance** | Three themes — Light, Dark, and Paper (warm cream planner look with serif type and ruled-line texture) — six selectable primary colors with per-theme shades, auto day/night switching (on by default), all persisted per device |
+| **Global search** | Ctrl+K (or the topbar magnifier) opens an overlay that searches plans, goals, trips, buy-list items, projects, and journal entries at once, grouped by module |
+| **AI Assistant** | Floating Gemini-powered chat on every screen: natural-language quick-add for plans, polished journal entries from rough notes, trip creation, trip *moves* ("move X to booked"), and Buy List items — with slash commands (/plan /journal /trip /buy) to force the target, voice input (Web Speech API), and one-tap Undo |
+| **Analytics & Retrospectives** | KPI cards, daily activity chart, Weekly Review, **Retrospective Review Mode** (Weekly & Monthly review breakdowns with category distribution and reflection metrics), routine-by-weekday and activity-mix charts |
+| **PWA & Mobile App Experience** | Installable on mobile (Add to Home screen): app icon, full-screen standalone mode, **5-tab bottom navigation bar** with raised center AI orb, **3x3 modal grid drawer** for secondary modules, and header profile avatar dropdown with quick logout |
+| **Auth** | Email/password register + login, JWT access + refresh token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism in dark mode |
+
+### How it's organized
+
+It's a **full-stack** app: there's a **frontend** (what you see in the browser), a **backend** (a separate program running on a server), and a **database** (where data is stored permanently). All three are in this repo:
+
+```
+Daily Organiser/
+├── frontend/     ← Angular app (what runs in your browser)
+├── backend/      ← NestJS API server (runs on Node.js)
+└── README.md     ← project entry doc
+```
+
+---
+
+<a id="2-the-big-picture-how-a-modern-web-app-works"></a>
+## 2. The big picture: how a modern web app works
+
+If you've only built static HTML/CSS/JS sites, the jump to "full-stack" can feel mysterious. Here's the mental model.
+
+### Three independent programs that talk to each other
+
+```
+┌──────────────────┐   HTTP requests   ┌──────────────────┐   reads/writes  ┌──────────────────┐
+│                  │ ────────────────► │                  │ ──────────────► │                  │
+│    FRONTEND      │                   │     BACKEND      │                 │     DATABASE     │
+│  (Angular app)   │                   │  (NestJS server) │                 │   (Firebase)     │
+│   in browser     │ ◄──────────────── │   on Render      │ ◄────────────── │     online       │
+│                  │   JSON responses  │                  │     records     │                  │
+└──────────────────┘                   └──────────────────┘                 └──────────────────┘
+```
+
+Each box is a **separate program**:
+
+- **Frontend** = the HTML/CSS/JS files Angular generates. Lives in the user's browser. Has no direct access to the database. Can only ask the backend for data via HTTP.
+- **Backend** = a Node.js program that runs on a server somewhere (locally for dev, Render in production). It listens for HTTP requests, validates them, reads/writes the database, and sends back JSON responses.
+- **Database** = a remote system that just stores data. Frontend never talks to it directly — only the backend has the credentials.
+
+The frontend and backend talk over **HTTP** (the same protocol your browser uses to load any web page). The backend talks to Firebase using Firebase's own SDK.
+
+### Why three layers instead of one?
+
+**Security.** If the frontend talked to the database directly, the database password would be in the browser — anyone could steal it. The backend keeps the secrets and acts as a gatekeeper.
+
+**Flexibility.** You could swap the frontend for a mobile app, or swap the database for PostgreSQL, without rewriting the other layers. The HTTP contract stays the same.
+
+**Logic.** Things like "only this user can edit this task" need to be enforced somewhere trusted. The browser can't be trusted (users can modify it), so the backend is where rules live.
+
+---
+
+<a id="3-the-three-layers-explained"></a>
+## 3. The three layers explained
+
+### HTTP: the language between frontend & backend
+
+HTTP is a simple request/response protocol. Every interaction is:
+1. The frontend sends a **request** (a verb + URL + optional body).
+2. The backend sends back a **response** (a status code + body).
+
+Common verbs:
+
+| Verb | Meaning | Example |
+|------|---------|---------|
+| `GET` | "give me this data" | `GET /api/tasks` → list all tasks |
+| `POST` | "create something new" | `POST /api/tasks` with body `{title: "Buy milk"}` |
+| `PATCH` | "update part of something" | `PATCH /api/tasks/abc123` with body `{status: "DONE"}` |
+| `DELETE` | "remove something" | `DELETE /api/tasks/abc123` |
+
+Common status codes:
+- `200` OK — request succeeded
+- `201` Created — request succeeded and made something new
+- `400` Bad Request — your request body was wrong
+- `401` Unauthorized — you're not logged in or your token is invalid
+- `403` Forbidden — you're logged in but not allowed to do this
+- `404` Not Found — the thing you asked for doesn't exist
+- `500` Server Error — backend bug
+
+The body of requests and responses is **JSON**:
+```json
+{ "id": "abc", "title": "Buy milk", "status": "DONE" }
+```
+
+JSON is just a text format that looks like a JavaScript object. Both frontend and backend can parse/serialize it.
+
+### API: a contract between frontend & backend
+
+"API" is just the **list of HTTP endpoints the backend exposes** and what each one does. For example:
+- `GET /api/habits` returns an array of habits
+- `POST /api/habits` accepts a body like `{title, weekdays, ...}` and creates one
+
+In this project, the API base URL is `http://localhost:3000/api` in dev (see `backend/src/main.ts`).
+
+### Database: where data actually lives
+
+This project uses **Firebase Realtime Database** — a hosted, JSON-tree database from Google. It's not SQL; it's just a big tree of JSON. The shape looks roughly like:
+
+```
+firebase-root/
+├── users/
+│   └── <userId>/ { email, username, passwordHash, ... }
+├── tasks/
+│   └── <taskId>/ { title, userId, status, ... }
+├── goals/
+│   └── <goalId>/ { title, userId, progress, ... }
+├── milestones/
+│   └── <milestoneId>/ { goalId, status, ... }
+├── habits/
+│   └── <habitId>/ { title, weekdays, userId, ... }
+├── habitCheckins/
+│   └── <checkinId>/ { habitId, userId, date, ... }
+└── categories/
+    └── <categoryId>/ { name, color, userId }
+```
+
+Every record has its own unique ID. Records reference each other by ID (e.g., a task has a `userId` field pointing to which user owns it).
+
+The backend uses Firebase's Admin SDK to read/write this tree. See `backend/src/prisma/firebase.service.ts` — that's the wrapper that exposes `get`, `set`, `update`, `remove`, `getList` methods used by every backend service.
+
+> **Why is the file called `prisma`?** Historical. The project originally used Prisma + PostgreSQL. When it migrated to Firebase, the folder and module names stayed for compatibility. The actual implementation is purely Firebase.
+
+---
+
+<a id="4-tech-stack-why-each-piece-exists"></a>
+## 4. Tech stack & why each piece exists
+
+### Frontend: Angular 19
+
+**Angular** is a JavaScript framework that helps build big single-page apps (SPAs). Why not just HTML/CSS/JS?
+
+| Problem | Angular's answer |
+|---------|------|
+| Sharing logic across many pages without copy-paste | **Components** — reusable building blocks (`<app-sidebar>`, `<app-modal>`) |
+| Updating the DOM when data changes | **Data binding** — `{{ variable }}` in the template updates automatically when `variable` changes |
+| Talking to a backend | **HttpClient service** — handles `fetch`/`axios`-style calls cleanly |
+| Routing without page reloads | **Router** — `/dashboard` vs `/tasks` switches without refresh |
+| Shared state between unrelated components | **Services + RxJS** — a singleton class others inject |
+| Validating forms | **Reactive Forms** — declarative form objects with validators |
+
+Specifically this project uses **standalone components** (the newer Angular 19 style — no NgModule boilerplate) and **signals** (`signal(...)`, `computed(...)`) for reactive state.
+
+### Backend: NestJS 11
+
+**NestJS** is a Node.js framework for building backend APIs. It's heavily inspired by Angular — same idea of decorators, dependency injection, modules.
+
+| Problem | NestJS answer |
+|---------|------|
+| Defining HTTP endpoints | **Controllers** with `@Get()`, `@Post()` decorators on methods |
+| Reusing business logic across controllers | **Services** — classes with `@Injectable()`, automatically wired up |
+| Validating incoming request bodies | **DTOs + class-validator** decorators (`@IsString()`, `@IsOptional()`) |
+| Organizing related code | **Modules** — `TasksModule` bundles `TasksController + TasksService` |
+| Auth & permissions | **Guards** — run before a controller method, can deny access |
+
+A typical request flow inside NestJS:
+1. HTTP request arrives at a `@Controller('xyz')`-decorated class
+2. Global `JwtAuthGuard` checks for a valid JWT in the `Authorization` header
+3. `ValidationPipe` validates the body against a DTO
+4. The matching method runs (e.g., `findAll(userId)`)
+5. It calls a `@Injectable()` service which talks to Firebase
+6. Returned value is auto-serialized to JSON and sent back
+
+### Database: Firebase Realtime Database
+
+A hosted NoSQL JSON-tree database. Pros:
+- Zero setup (no installing/running a DB server)
+- Free tier suitable for a personal app
+- Simple read/write API
+
+Cons:
+- No SQL joins — you fetch lists and filter in code
+- Lacks proper indexes — fine for small datasets, slow at scale
+- Not relational — easy to end up with inconsistent data if you're not careful
+
+For this app's scale (one user, a few hundred records), the tradeoff is fine.
+
+### Authentication: JWT (JSON Web Tokens)
+
+When a user logs in, the backend gives them a **token** (a long string). The frontend stores it and sends it with every future request. The backend verifies the token to know which user is calling.
+
+A JWT looks like:
+```
+eyJhbGciOiJIUzI1NiIs...header.eyJzdWIiOiJ1c2VyMTIz....payload.signature
+```
+
+It's three base64-encoded parts: header, payload (contains user id + expiry), and a signature. The backend can verify the signature with a secret key (`JWT_SECRET` in `.env`) and trust the payload without a database lookup.
+
+This app uses **two** tokens:
+- **Access token** — short-lived (15 min), sent on every request
+- **Refresh token** — long-lived (7 days), used only to get a new access token
+
+When the access token expires, the frontend silently calls `/api/auth/refresh` with the refresh token to get a new access token. If that fails too (refresh token also expired), the user is logged out.
+
+---
+
+<a id="5-project-structure-annotated"></a>
+## 5. Project structure (annotated)
+
+### Frontend (`frontend/src/app/`)
+
+```
+app/
+├── app.config.ts                ← bootstrap config: router + http + interceptors
+├── app.routes.ts                ← all URL → component mappings (lazy-loaded)
+├── app.component.ts             ← root component (just <router-outlet>)
+│
+├── core/                        ← cross-cutting concerns (loaded once, app-wide)
+│   ├── guards/
+│   │   ├── auth.guard.ts          ← blocks unauth users from /dashboard etc.
+│   │   └── no-auth.guard.ts       ← blocks logged-in users from /auth/login
+│   ├── interceptors/
+│   │   └── auth.interceptor.ts    ← attaches "Bearer <token>" to outgoing requests,
+│   │                                 silently refreshes on 401, redirects to login on failure
+│   ├── models/                  ← TypeScript interfaces (just type definitions)
+│   │   ├── user.model.ts
+│   │   ├── task.model.ts
+│   │   ├── goal.model.ts
+│   │   ├── habit.model.ts
+│   │   ├── journal.model.ts
+│   │   ├── project.model.ts
+│   │   ├── trip.model.ts
+│   │   ├── buy-item.model.ts
+│   │   └── category.model.ts
+│   └── services/                ← singleton classes injectable everywhere
+│       ├── auth.service.ts        ← login/register/refresh, current user signal
+│       ├── token-storage.service.ts ← localStorage wrapper for the tokens
+│       ├── theme.service.ts       ← dark/light mode toggle
+│       ├── toast.service.ts       ← in-app notification system
+│       └── google-calendar.service.ts
+│
+├── shared/                      ← reusable UI components used across features
+│   └── components/
+│       ├── layout/              ← the app shell: sidebar + topbar + <router-outlet>
+│       ├── sidebar/             ← left nav, theme toggle, user block
+│       ├── topbar/              ← optional top bar (not currently rendered)
+│       ├── modal/               ← dialog wrapper used by all forms
+│       ├── confirm-dialog/      ← "Are you sure?" reusable popup
+│       ├── toast-container/     ← renders toasts from ToastService
+│       └── category-manager/    ← category CRUD popup
+│
+└── features/                    ← one folder per page/feature
+    ├── auth/login | register/
+    ├── dashboard/               ← "Dashboard" page
+    ├── tasks/
+    │   ├── task.service.ts      ← talks to /api/tasks
+    │   ├── task-list/           ← "My Plans" page
+    │   ├── task-form/           ← form rendered inside the modal
+    │   └── task-detail/         ← /tasks/:id detail page with timer
+    ├── goals/
+    │   ├── goal.service.ts
+    │   ├── goal-list/
+    │   ├── goal-form/
+    │   └── goal-detail/         ← milestones + mini-goals UI
+    ├── habits/
+    │   ├── habit.service.ts
+    │   ├── habit-list/          ← "Daily Routine" page
+    │   └── habit-form/
+    ├── journal/
+    │   ├── journal.service.ts
+    │   └── journal-page/        ← "Journal" page (today's reflection + past entries)
+    ├── projects/
+    │   ├── project.service.ts
+    │   ├── project-list/        ← pipeline view with stats and status filter chips
+    │   ├── project-form/        ← create/edit project modal
+    │   └── project-detail/      ← project info, payments, edit, status changer
+    ├── trips/
+    │   ├── trip.service.ts
+    │   ├── trip-board/          ← Kanban board with drag-and-drop
+    │   └── trip-form/           ← create/edit/delete trip modal
+    ├── buy-list/
+    │   ├── buy-list.service.ts
+    │   ├── buy-list-board/      ← Kanban board with drag-and-drop
+    │   └── buy-list-form/       ← create/edit/delete item modal
+    ├── calendar/                ← monthly grid (renders app plans + Google events)
+    ├── categories/              ← category service only (UI is in shared/)
+    └── profile/                 ← edit profile + change password
+```
+
+Each feature folder is **self-contained**: component + service + (optional) form. The service inside each feature is what talks to the backend.
+
+### Backend (`backend/src/`)
+
+```
+src/
+├── main.ts                      ← server entry: creates app, enables CORS, listens on port 3000
+├── app.module.ts                ← root module, imports every feature module
+│
+├── auth/                        ← register/login/refresh/logout
+│   ├── auth.module.ts             ← bundles controller + service + JWT strategies
+│   ├── auth.controller.ts         ← HTTP endpoints (@Post('register'), etc.)
+│   ├── auth.service.ts            ← business logic: hash password, generate tokens
+│   ├── strategies/
+│   │   ├── jwt.strategy.ts        ← validates access tokens on every request
+│   │   └── jwt-refresh.strategy.ts ← validates refresh tokens on /auth/refresh
+│   ├── guards/                  ← JwtAuthGuard (global), JwtRefreshGuard
+│   └── dto/                     ← request body shapes (RegisterDto, LoginDto)
+│
+├── users/                       ← /api/users/profile GET/PATCH
+├── tasks/                       ← /api/tasks/* CRUD + timer endpoints
+├── goals/                       ← /api/goals/* + nested milestones + mini-goals
+├── habits/                      ← /api/habits/* + check-ins, streaks, heatmap
+├── journal/                     ← /api/journal/* — daily reflections (one entry per date)
+├── projects/                    ← /api/projects/* + nested payments (freelance tracker)
+├── trips/                       ← /api/trips/* — Kanban for travel plans + auto-syncs to calendar
+├── buy-list/                    ← /api/buy-list/* — Kanban for things to buy
+├── categories/                  ← /api/categories/* CRUD
+├── dashboard/                   ← /api/dashboard/stats|activity|calendar (aggregations)
+├── google-calendar/             ← /api/google/* OAuth + bidirectional sync
+│
+├── common/                      ← shared utilities
+│   └── decorators/
+│       ├── public.decorator.ts    ← @Public() — skip JWT guard for register/login/refresh
+│       └── current-user.decorator.ts ← @CurrentUser('id') — extract user from JWT
+│
+└── prisma/                      ← name is historical; this is the Firebase wrapper
+    ├── prisma.module.ts           ← exposes FirebaseService globally
+    └── firebase.service.ts        ← .get(), .set(), .update(), .remove(), .getList()
+```
+
+Every feature module follows the same skeleton:
+- A `XxxModule` (just wires things up)
+- A `XxxController` (HTTP routing — small file)
+- A `XxxService` (business logic + Firebase reads/writes — the meat)
+- `dto/` folder with classes describing what request bodies should look like
+
+### How the modules connect to each other
+
+Every record in this app is owned by exactly one user. Modules don't share data across users — they share **logical relationships** *within* one user's account, expressed as foreign-key IDs.
+
+#### Entity relationships (Firebase collections)
+
+```
+                            ┌─── tasks ──────────────────┐
+                            │   (My Plans)                │
+                            │   • categoryId → categories │
+                            │   • googleEventId → Google  │
+                            └─── + timer fields ──────────┘
+                                       ▲
+                                       │ rendered on
+                                       │
+   users ──────┬───────────────────► calendar (view) ◄── google events (read-only pull)
+   (root)      │                                   │
+               │                                   │
+               ├─── goals                          │
+               │     └─► milestones                │
+               │            └─► minigoals          │
+               │                                   │
+               ├─── habits                         │
+               │     └─► habitCheckins             │
+               │           (one per date)          │
+               │                                   │
+               ├─── journal                        │
+               │     (one entry per date)          │
+               │                                   │
+               ├─── projects ─► projectPayments   │
+               │     (freelance pipeline)          │
+               │                                   │
+               ├─── categories                     │
+               │     (color labels for tasks)      │
+               │                                   │
+               └─── googleAccessToken/RefreshToken │
+                     (stored on user record)       │
+                                                   │
+                            ┌──────────────────────┘
+                            ▼
+                       dashboard (view) ──── aggregates from:
+                                              tasks, goals, habits,
+                                              and reads habit$ stream
+```
+
+#### Foreign-key conventions
+
+Every child entity stores a reference to its parent as a string ID field. We use Firebase like a small relational DB without joins — we filter in JavaScript instead of using SQL.
+
+| Child | Parent reference | Joined where |
+|-------|------------------|--------------|
+| `tasks.categoryId` | `categories/<id>` | `TasksService` attaches the full category on read |
+| `tasks.googleEventId` | Google event ID | Used to dedupe Google reads + propagate updates/deletes |
+| `milestones.goalId` | `goals/<id>` | `GoalsService.findOne` joins via filter |
+| `minigoals.milestoneId` | `milestones/<id>` | Joined per-milestone inside `attachMilestones` |
+| `habitCheckins.habitId` | `habits/<id>` | `enrich(habit)` filters check-ins for streak + heatmap |
+| `journal.userId` + `journal.date` | (composite uniqueness) | Service ensures one entry per (user, date) |
+| `projectPayments.projectId` | `projects/<id>` | `enrich(project)` filters payments + computes balance |
+| `trips.taskId` | `tasks/<id>` | When a trip moves to Planning/Booked/Visited with a startDate, the trips service creates a matching `type='trip'` task and stores its ID. Calendar + habit trip-exclusion pick up that task automatically |
+| `buyItems` (no FKs) | — | Buy items are standalone — no relationships |
+
+#### What "joining" looks like in code
+
+Because Firebase has no joins, every multi-collection read fetches each collection separately and combines them in memory. Example from `HabitsService.findAll`:
+
+```ts
+const [habits, checkins] = await Promise.all([
+  this.firebase.getList('habits'),
+  this.firebase.getList('habitCheckins'),
+]);
+const userHabits = habits.filter(h => h.userId === userId && !h.archived);
+const userCheckins = checkins.filter(c => c.userId === userId);
+return userHabits.map(h => this.enrich(h, userCheckins, todayKey));
+```
+
+The `enrich()` function then walks the check-ins for each habit to compute streak + 30-day history.
+
+For a few hundred records per user this is fast (~10–50 ms). At scale you'd index in Firebase (`.indexOn` rules) or move to a relational DB.
+
+#### Views that aggregate across modules
+
+Two pages don't own their own data — they reach into multiple modules:
+
+- **Dashboard** (`/dashboard`):
+  - Calls `GET /api/dashboard/stats` (aggregates tasks + goals)
+  - Calls `TaskService.getToday()` for today's plans timeline
+  - Calls `GoalService.loadAll()` to find active goals
+  - Subscribes to `HabitService.habits$` for the Daily Routine widget (so a toggle on the habits page instantly reflects on the dashboard)
+
+- **Calendar** (`/calendar`):
+  - Calls `GET /api/dashboard/calendar?year=&month=` for the month's plans
+  - Calls `GET /api/google/events?from=&to=` for external Google events when connected
+  - Reads `userProfile` for weekend / birthday / office-hours overlays
+  - Reads localStorage for holiday / leave overrides
+
+The shared `BehaviorSubject`s inside service classes (e.g., `habits$`, `tasks$`, `projects$`, `entries$`) are the cross-module sync mechanism. Any component that subscribes sees updates from any other component that mutates via the same service.
+
+#### What is *not* connected
+
+- Tasks and habits are independent: completing a habit does not check off any task, and vice versa
+- Goals and habits are independent: a habit isn't a milestone of a goal (deliberate — keeps the schemas separate)
+- Projects and tasks are independent: a project's deliverables aren't represented as tasks (could be a future feature)
+- Journal entries aren't auto-linked to that day's tasks (also a possible future feature)
+
+This is intentional — we keep modules orthogonal so each can evolve without rippling into the others.
+
+---
+
+<a id="6-following-a-click-full-data-flow-example"></a>
+## 6. Following a click: full data flow example
+
+Let's trace **"User checks off the Wakeup habit on the dashboard"** through every layer.
+
+### Step 1 — User clicks the checkbox
+
+In the browser, the user sees this in [dashboard.component.ts](frontend/src/app/features/dashboard/dashboard.component.ts):
+```html
+<button class="th-row" (click)="toggleHabit(h)"> ... </button>
+```
+
+The `(click)` binding tells Angular: when this button is clicked, call `toggleHabit(h)` on the component class.
+
+### Step 2 — Component delegates to the service
+
+`toggleHabit()` in the dashboard component:
+```ts
+toggleHabit(h: Habit) {
+  this.habitService.toggleToday(h.id).subscribe({ ... });
+}
+```
+
+It hands off to `HabitService` — a singleton injected via `inject(HabitService)`. The service is shared by both the dashboard and the habits page; that's how the BehaviorSubject keeps them in sync.
+
+### Step 3 — Service does an optimistic update, then HTTP
+
+[habit.service.ts](frontend/src/app/features/habits/habit.service.ts):
+```ts
+toggleToday(id: string) {
+  const original = this.habits$.value.find((h) => h.id === id);
+  if (original) {
+    // Flip UI state instantly, before waiting for the server.
+    this.replaceHabit(this.optimisticToggleToday(original));
+  }
+  return this.http.post<Habit>(
+    `${this.base}/${id}/checkin?today=${this.localTodayKey()}`,
+    {}
+  ).pipe(
+    tap((u) => this.replaceHabit(u)),          // replace with server's authoritative version
+    catchError((err) => {
+      if (original) this.replaceHabit(original); // revert on failure
+      return throwError(() => err);
+    }),
+  );
+}
+```
+
+Key things happening here:
+- **Optimistic update**: the local in-memory `habits$` BehaviorSubject is flipped immediately so the UI updates the moment you click — no waiting for the server.
+- **HTTP POST**: a request is sent to `http://localhost:3000/api/habits/<id>/checkin?today=2026-05-23`.
+- **Replace**: when the server responds, the local state is replaced with the real one (in case the server computed something the optimistic update couldn't, like the streak).
+- **Revert on error**: if the network fails, the UI flips back.
+
+### Step 4 — HTTP interceptor adds the auth token
+
+Before the request actually leaves the browser, [auth.interceptor.ts](frontend/src/app/core/interceptors/auth.interceptor.ts) sees it:
+```ts
+const token = tokens.getAccessToken();
+const authReq = token
+  ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } })
+  : req;
+return next(authReq).pipe(...);
+```
+
+So the request that actually goes out has a header:
+```
+Authorization: Bearer eyJhbGc...
+```
+
+The interceptor will also catch 401 responses and try to refresh the token automatically — see [Authentication explained](#7-authentication-explained).
+
+### Step 5 — Browser sends the request, NestJS receives it
+
+The request lands on the NestJS server. Order of processing:
+
+1. **CORS middleware** — checks the request is allowed from `http://localhost:4200`. See `app.enableCors(...)` in `main.ts`.
+2. **Global JWT guard** (`JwtAuthGuard` registered in `app.module.ts`) — verifies the `Authorization` header. It uses Passport JWT strategy to decode the token and load the user. If invalid, returns 401.
+3. **Routing** — NestJS finds the controller method matching `POST /api/habits/:id/checkin`. That's [habits.controller.ts](backend/src/habits/habits.controller.ts):
+   ```ts
+   @Post(':id/checkin')
+   checkinToday(
+     @CurrentUser('id') userId: string,
+     @Param('id') id: string,
+     @Query('today') today?: string,
+   ) {
+     return this.habitsService.toggleCheckin(userId, id, today, today);
+   }
+   ```
+4. **Decorators inject params**: `@CurrentUser('id')` extracts the user id from the JWT-validated request; `@Param('id')` reads the URL segment; `@Query('today')` reads the query string.
+5. **Delegate to service**: hands off to `HabitsService.toggleCheckin(...)`.
+
+### Step 6 — Service reads/writes Firebase
+
+[habits.service.ts](backend/src/habits/habits.service.ts):
+```ts
+async toggleCheckin(userId, habitId, date, today) {
+  await this.ensureOwnership(userId, habitId);          // 403 if user doesn't own this habit
+  const todayKey = this.resolveToday(today);
+  const targetDate = date ?? todayKey;
+  
+  const checkins = await this.firebase.getList<...>('habitCheckins');
+  const existing = checkins.find((c) =>
+    c.habitId === habitId && c.date === targetDate && c.userId === userId
+  );
+  
+  if (existing) {
+    await this.firebase.remove(`habitCheckins/${existing.id}`); // un-check
+  } else {
+    const id = randomUUID();
+    await this.firebase.ref(`habitCheckins/${id}`).set({
+      id, habitId, userId, date: targetDate, completedAt: new Date().toISOString(),
+    });
+  }
+  
+  // Re-fetch habit + checkins, compute streak/scheduled/history, return enriched object
+  const habit = await this.firebase.get(`habits/${habitId}`);
+  const fresh = (await this.firebase.getList(...)).filter((c) => c.userId === userId);
+  return this.enrich(habit, fresh, todayKey);
+}
+```
+
+`this.firebase` is the `FirebaseService` — its `.ref().set()` writes a JSON node into the Firebase Realtime Database. `getList('habitCheckins')` reads all check-ins (across all users) and we filter by `userId` in code.
+
+### Step 7 — Firebase persists the change
+
+Firebase stores the JSON tree update on its servers. From now on, this data exists forever (until deleted) and is visible to any future request from this user.
+
+### Step 8 — Response travels back
+
+The service returns the enriched habit object (habit + computed `streak`, `doneToday`, `scheduledToday`, `history[30]`). NestJS serializes it to JSON and sends it back over HTTP:
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json
+
+{
+  "id": "abc-123",
+  "title": "Wakeup",
+  "doneToday": true,
+  "streak": 1,
+  ...
+}
+```
+
+### Step 9 — Frontend service receives the response
+
+Back in `habit.service.ts`, the `.tap((u) => this.replaceHabit(u))` runs. The local `habits$` BehaviorSubject emits the new value. Every component subscribed to it (the dashboard and the habits page) re-renders with the updated streak / done state.
+
+### Step 10 — User sees the result
+
+In about 200–500 ms (most of which was the network roundtrip), the UI shows:
+- Checkbox filled
+- Streak number bumped from 0 → 1
+- Toast: "Nice — 1-day streak"
+
+But thanks to the optimistic update in step 3, the checkbox actually flipped **instantly** (within ~16ms) when the click happened — the server response just confirmed it.
+
+---
+
+<a id="7-authentication-explained"></a>
+## 7. Authentication explained
+
+### Why JWT?
+
+We need a way for the backend to know **which user** is sending a request. Options:
+1. **Sessions** (server stores user-id ↔ session-id in memory/DB; browser sends a cookie). Simple but stateful — every server in a cluster needs access to the session store.
+2. **JWTs** (the user's id is encoded into a signed token; backend verifies the signature). Stateless — any server can verify it with the secret key.
+
+This app uses JWTs.
+
+### Two-token system
+
+| Token | Lifespan | Used for | Stored in |
+|-------|----------|----------|-----------|
+| Access token | 15 minutes | Every API call | `localStorage` (in browser) |
+| Refresh token | 7 days | Only for `/auth/refresh` | `localStorage` (in browser) + hashed in DB |
+
+Short-lived access tokens limit damage if one leaks. Refresh tokens are stored hashed on the backend so they can be revoked (logout invalidates them server-side).
+
+### Login flow
+
+1. User submits email + password on `/auth/login`.
+2. Frontend calls `POST /api/auth/login` with `{email, password}`.
+3. Backend (`auth.service.ts`):
+   - Looks up the user by email in Firebase
+   - Compares the password with bcrypt against the stored hash
+   - Generates two JWTs (access + refresh) signed with `JWT_SECRET` / `JWT_REFRESH_SECRET`
+   - Stores the **hashed** refresh token in Firebase
+   - Returns `{ user, accessToken, refreshToken }`
+4. Frontend stores both tokens in localStorage and sets `currentUser` signal.
+5. Router navigates to `/dashboard`.
+
+### Auto-attach token on every request
+
+The HTTP interceptor (see step 4 above) automatically reads the access token from localStorage and adds it as a header on every outgoing request. You don't have to remember to do this in each service.
+
+### Auto-refresh when access token expires
+
+The interceptor also catches 401 responses:
+
+```ts
+catchError((err: HttpErrorResponse) => {
+  if (err.status === 401 && !isRefreshing && !req.url.includes('/auth/')) {
+    isRefreshing = true;
+    return auth.refresh().pipe(
+      switchMap((res) => {                       // refresh succeeded
+        isRefreshing = false;
+        const retried = req.clone({ setHeaders: { Authorization: `Bearer ${res.accessToken}` } });
+        return next(retried);                    // retry the original request
+      }),
+      catchError((refreshErr) => {               // refresh failed
+        isRefreshing = false;
+        auth.clearSession();                      // clear tokens, redirect to /auth/login
+        return throwError(() => refreshErr);
+      }),
+    );
+  }
+  return throwError(() => err);
+});
+```
+
+So if your access token expires while you're using the app, the user never notices — the next request gets a fresh access token transparently.
+
+If even the refresh token is expired (you've been gone for a week), `auth.clearSession()` synchronously clears localStorage, resets the user signal, and navigates to `/auth/login`.
+
+### Route guards
+
+`authGuard` checks `isLoggedIn()` (just "is there a token in localStorage?") before allowing access to `/dashboard`, `/tasks`, etc. If not, redirect to `/auth/login`.
+
+`noAuthGuard` does the opposite for `/auth/*`: if you're already logged in, send you to `/dashboard`.
+
+### The `@Public()` decorator
+
+The backend's `JwtAuthGuard` is registered globally — every endpoint requires a token by default. Endpoints like `/auth/register` and `/auth/login` mark themselves `@Public()` to opt out:
+
+```ts
+@Public()
+@Post('login')
+login(@Body() dto: LoginDto) { ... }
+```
+
+The guard checks for this decorator and skips the JWT check.
+
+---
+
+<a id="8-feature-deep-dives"></a>
+## 8. Feature deep-dives
+
+) and backend (`TasksService.findAll`) prioritize what is immediately next by default:
+1. **Tomorrow's Plans (Rank 0)**: Plans due tomorrow (`dueDate === tomorrowStr`) rank at the very top, sorted by start time or newest created. This highlights preparations for tomorrow night without getting pushed down by far-off dates.
+2. **Today's Plans (Rank 1)**: Plans due today, sorted by start time or newest created.
+3. **Upcoming Plans (Rank 2)**: Plans scheduled after tomorrow, sorted chronologically (earliest first).
+4. **Overdue Active Plans (Rank 3)**: Past-due plans that are still active (not DONE), sorted chronologically.
+5. **Unscheduled Plans (Rank 4)**: Plans without a due date, sorted newest created first.
+6. **Done Plans (Rank 5)**: Completed items sink to the bottom, sorted latest completed/updated first.
+
+**Subtasks & Checklists**:
+- Plans support nested subtask checklists (`{ id, title, completed }`).
+- Checklist progress (`☑ 2/5`) renders directly on both List rows and Kanban cards with a vibrant green highlight when 100% completed.
+- Full interactive checklist editing inside the plan form modal and plan detail views (`/tasks/:slug`).
+
+**Real-Time Form Loading State & Feedback**:
+- **Button Loading Spinners**: Both create ("Add Plan") and update ("Update Plan") buttons feature an active spinning indicator (`.btn-spinner`) with "Saving..." / "Updating..." states, disabling while network calls are in flight.
+- **Direct Event Binding**: Submit buttons use direct `(click)="submit()"` listeners to prevent native form submission drops in mobile browsers inside modal dialogs.
+- **Input Validation**: Required fields (e.g. title) trigger `markAllAsTouched()` and immediate toast feedback via `ToastService.error` instead of silently blocking clicks.
+- **Field Sanitization**: Empty optional strings are converted to `null` on edit so NestJS DTO validation passes cleanly.
+
+**Smart Capture (Natural Language Quick Add)**:
+- Inline natural language capture bar on the plans page.
+- Type quick notes like `"Flight to Mumbai tomorrow at 6:30am #trip !high"` or `"Dinner with team on Friday 8pm"`.
+- The parser automatically extracts the plan title, plan type (`#tag`), priority (`!urgent`, `!high`, `!med`, `!low`), date, and time, instantly saving the plan without opening full modals.
+
+**Mobile Responsive Square Icons**:
+- Left-side type icons on mobile retain a strict square shape (`38px × 38px`, `aspect-ratio: 1 / 1; flex-shrink: 0; align-self: flex-start;`). They never stretch vertically into rectangles even when titles and locations wrap across multiple lines.
+
+**Backend** ([backend/src/tasks/](backend/src/tasks/)):
+- `TasksService.findAll(userId, filters)` — fetches tasks from Firebase, filters by userId, optionally by status/priority/type, and applies tomorrow-first sorting.
+- `create/update/remove/findOne` — standard CRUD.
+- `startTimer/stopTimer` — for the built-in time tracker on the detail page.
+
+**Frontend**:
+- `TaskService` (`features/tasks/task.service.ts`) holds a `tasks$ BehaviorSubject`.
+- `TaskListComponent` ("My Plans" page) coordinates list/board toggle, filters, search, pagination, and smart capture.
+- `TaskFormComponent` (rendered inside `ModalComponent` with `@if` clean mount) handles create/edit with subtask checklist support.
+- `TaskDetailComponent` (`/tasks/:slug`) shows full info, subtasks, travel details, and a working timer.
 
 ### 8.2 Goals
 
@@ -908,31 +3467,9 @@ The month/year title in the calendar header is a clickable button. Clicking it o
 
 Selecting a month jumps directly to it, reloads tasks and Google Calendar events for that month, and closes the picker. Clicking outside (the backdrop) also closes it. This avoids having to step through months one by one with the prev/next arrows.
 
-### 8.5 Dashboard
+ BehaviorSubject emits → both the dashboard widget and the habits page (if open in another tab) sync instantly because they both subscribe.
 
-The most aggregated page. It loads in parallel:
-- `GET /api/dashboard/stats` — total tasks / completed today / active goals
-- `TaskService.getToday()` — today's scheduled tasks
-- `GoalService.loadAll()` — first 4 active goals for the progress section
-- `HabitService.loadAll()` — all habits (for the Daily Routine widget)
-
-**Daily Digest (Morning & Evening Briefing)**:
-- Positioned directly in the hero header actions next to `+ Add Plan`.
-- Features an intelligent pulse notification dot when there are upcoming plans or pending routine habits scheduled for the day.
-- Expanding the digest reveals an executive 3-card briefing bar:
-  - **Summary Bar**: Instant counters for *Plans*, *Habits*, and *Completed Today*.
-  - **Today's Plans Card**: Fast preview of scheduled tasks with quick jump to My Plans.
-  - **Routine Habits Progress**: Interactive progress bar tracking completed routines.
-  - **Daily Focus Tip**: Motivational mindset quotes rotated daily to keep focus sharp.
-
-The Daily Routine widget on the dashboard renders:
-- **Progress ring** (SVG circle with `stroke-dasharray` animation) showing today's % completed
-- **Three pill stats**: 30-day consistency %, best current streak, total habit count
-- **Interactive checklist** — same UX as the habits page (click to toggle)
-- **30-day aggregate heatmap** — for each day, the cell color shows what % of scheduled habits got done that day. Legend bar shows the gradient.
-
-When you toggle a habit from the dashboard, the `HabitService.habits$` BehaviorSubject emits → both the dashboard widget and the habits page (if open in another tab) sync instantly because they both subscribe.
-
+<a id="86-journal"></a>
 ### 8.6 Journal
 
 Day-end reflections. One entry per user per date, stored at `journal/<uuid>` in Firebase with fields `{userId, date (YYYY-MM-DD), title?, body, mood?, createdAt, updatedAt}`.
@@ -958,6 +3495,7 @@ Day-end reflections. One entry per user per date, stored at `journal/<uuid>` in 
 
 **Streak math** (client-side computed signal): walk back from today's local date, counting consecutive days with entries. Capped at 365.
 
+<a id="87-projects-freelance-tracker"></a>
 ### 8.7 Projects (freelance tracker)
 
 A freelance pipeline: each project moves through statuses (`LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID`, or branches to `LOST` / `ON_HOLD`). Payments are recorded against the project as separate records.
@@ -1009,6 +3547,7 @@ projectPayments/<id> {
 
 **The "may or may not come" flow** — leads that haven't converted yet sit in `LEAD` or `QUOTED` status. If they go cold, mark them `LOST` and they drop to the bottom of the list (with the LOST filter chip available to surface them later for follow-up).
 
+<a id="88-google-calendar-integration-two-way"></a>
 ### 8.8 Google Calendar integration (two-way)
 
 The integration does two distinct things, in two directions:
@@ -1107,6 +3646,7 @@ If the **refresh token itself is dead** (revoked by the user, expired due to ina
 
 ---
 
+<a id="89-trips-kanban"></a>
 ### 8.9 Trips (Kanban)
 
 A Kanban board for travel plans with four lanes: **Bucket List → Planning → Booked → Visited**. Cards are drag-and-droppable between columns. Clicking a card opens an edit modal with a Delete button (red, bottom-left).
@@ -1134,12 +3674,22 @@ Cards within each lane are automatically sorted:
 
 Each dated card shows a **year pill** (e.g. `2026`) instead of a duration — the duration was misleading for open-ended or single-day trips. When checklist items exist, an interactive badge shows `☑ X/Y prep` with a green completion highlight when all prep is complete.
 
-#### Trip Checklist
+#### Trip Preparation & Packing Checklist
 
-Trips feature a clean, lightweight preparation checklist (matching the subtasks pattern in My Plans) to track pre-trip items like tickets, hotel booking, packing, and must-visit spots:
-- **Interactive Checklist**: Easily check off items as you prepare (`☑ 3/5`).
-- **Quick Inline Add**: Type any item and hit **Enter** or tap **`+ Add`**.
-- **Notes & Reference Links**: Reference URLs, reels, blogs, and detailed itineraries live directly inside the **Notes** textarea.
+Trips feature a dedicated preparation & packing checklist (replacing the former external inspiration links row) to track everything required before departure:
+- **Interactive Checklist**: Easily check off items as you prepare (`☑ 3/5 done (60%)`).
+- **Category Badges**: Each item is tagged with a distinct color pill:
+  - 🎫 `Tickets`: Flights, trains, bus tickets, passes.
+  - 🏨 `Stay`: Hotel bookings, resort vouchers, check-in details.
+  - 📍 `Places`: Must-see sightseeing spots, hiking trails, cafes.
+  - 🎒 `Packing`: Clothing, toiletries, shoes, medicine, chargers.
+  - 🏷 `Other`: General reminders and miscellaneous prep.
+- **One-Click Quick Templates**:
+  - **🎫 Essentials Pack**: Flight/train tickets, Hotel bookings, ID cards & docs, Emergency cash.
+  - **🎒 Packing List**: Weather-appropriate clothes, Toiletries kit, First-aid & medicines, Sunscreen & shades, Walking shoes.
+  - **📍 Itinerary & Spots**: Sightseeing spots, Local eateries, Offline maps & guides, Power bank & cables.
+- **Consolidated Notes Field**: All external URLs, Instagram reels, travel blogs, YouTube videos, and detailed itineraries live cleanly inside the **Notes** textarea.
+- **Loading Spinners & Error Feedback**: Submitting the form disables the button, renders a spinning loading indicator (`.btn-spinner`), sanitizes the budget value to numeric or null, and shows informative success/error toasts.
 
 **Schema**:
 ```
@@ -1149,8 +3699,8 @@ trips/<id> {
   startDate, endDate,
   companions, budget, currency,
   notes,
-  checklist: [ { id, title, completed } ], // prep & packing items
-  taskId: string | null,                   // FK to auto-created task in /tasks/*
+  checklist: [ { id, title, completed, category } ], // prep & packing items
+  taskId: string | null,                             // FK to auto-created task in /tasks/*
   createdAt, updatedAt
 }
 ```
@@ -1185,6 +3735,7 @@ Each card sets `draggable="true"` with `dragstart` / `dragend` handlers; each la
 
 Initial release had a bug where trips saved with no inspiration links would disappear after a page reload. Root cause: Firebase Realtime DB drops empty arrays on write (`references: []` is stored as no-field). On read-back, `references` was `undefined`. The frontend template hit `t.references.length` and threw inside `@for`, silently dropping the whole card from the render. Fixed by adding a `normalize()` helper in the service that backfills `references: trip.references ?? []` on every read/create/update response.
 
+<a id="810-buy-list-kanban"></a>
 ### 8.10 Buy List (Kanban)
 
 A Kanban board for things you need to buy. Four lanes: **Want → Considering → Bought → Skipped**. Same UX as Trips (drag-and-drop, click-card-to-edit, delete button inside the form), but simpler — no calendar integration, no auto-promotion.
@@ -1211,6 +3762,7 @@ buyItems/<id> {
 - Cards show estimated price for unbought items, actual paid price for bought items, an urgency pill (color-coded HIGH/MEDIUM/LOW) for active items, and a 🔗 quick-link if a product URL is set.
 - Sort order: WANT → CONSIDERING → BOUGHT → SKIPPED; within each, HIGH urgency first, then newest.
 
+<a id="811-appearance-themes-accent-colors"></a>
 ### 8.11 Appearance: themes & accent colors
 
 The app has **three themes** and **six primary colors**, both selectable in Profile → Appearance and managed by `ThemeService` (`core/services/theme.service.ts`):
@@ -1224,10 +3776,12 @@ The app has **three themes** and **six primary colors**, both selectable in Prof
 
 The topbar button cycles Light → Dark → Paper; its icon hints at the *next* theme (moon / notebook / sun).
 
+<a id="812-global-search-ctrlk"></a>
 ### 8.12 Global search (Ctrl+K)
 
 `GlobalSearchComponent` (`shared/components/global-search/`) is an overlay mounted in the layout, opened by **Ctrl+K / Cmd+K** anywhere or the topbar magnifier. On open it refreshes every module's cached `BehaviorSubject` (tasks, goals, trips, buy list, projects, journal), then filters all of them client-side as you type (minimum 2 characters), showing up to 5 hits per module grouped with icons. Enter opens the first match; Esc or the backdrop closes. Hits navigate by slug (`/tasks/:slug`, `/goals/:slug`, `/projects/:slug`), to the board for trips/buy-list, and to `/journal?date=` for journal entries. A tiny `GlobalSearchService` (an `isOpen` signal) lets the topbar button and the keyboard shortcut share state.
 
+<a id="813-ai-assistant-gemini"></a>
 ### 8.13 AI Assistant (Gemini)
 
 The floating ✨ button (bottom-right, every screen) opens a chat panel that turns natural language into app data. Architecture:
@@ -1246,6 +3800,7 @@ The floating ✨ button (bottom-right, every screen) opens a chat panel that tur
 - **Mobile**: the panel becomes a full-width bottom sheet (dim backdrop, safe-area padding, 16px input to prevent zoom-on-focus); on desktop an invisible backdrop gives click-away close, and Escape closes it everywhere.
 - **The journal agent** (`POST /api/ai/journal-draft`): drafts a day's entry from what the user *actually did* — that date's tasks (titles, types, done state, times, locations), falling back to the habits checked that day when there were no tasks, with a clear error when neither exists. The prompt forbids invention and asks for honest acknowledgment of unfinished items. The draft only fills the journal form; nothing saves until the user saves.
 
+<a id="814-pwa-mobile-app-experience"></a>
 ### 8.14 PWA & Mobile App Experience
 
 `@angular/pwa` support provides a complete, installable native app experience on mobile devices:
@@ -1265,6 +3820,7 @@ The floating ✨ button (bottom-right, every screen) opens a chat panel that tur
   - Quick-access **Search icon button** (opens Ctrl+K search).
   - User profile avatar circle displaying the first letter of the user's name with an interactive dropdown menu (direct links to Profile, Theme toggle, and 1-tap Logout).
 
+<a id="815-sidebar-modules"></a>
 ### 8.15 Sidebar modules
 
 Profile → **Sidebar Modules** lets the user choose which modules appear in the sidebar nav. `SidebarPrefsService` (`core/services/sidebar-prefs.service.ts`) keeps a signal-backed set of hidden module ids in `localStorage` (`tf_hidden_modules`) — same per-device pattern as the theme settings.
@@ -1274,29 +3830,56 @@ Profile → **Sidebar Modules** lets the user choose which modules appear in the
 - The sidebar hides switched-off links instantly, and a section header ("Trackers", "Wishlists") disappears when all of its links are off.
 - Hiding is **nav-only**: the route stays reachable by URL, global search, and the AI assistant.
 
+<a id="816-push-notification-reminders"></a>
 ### 8.16 Push notification reminders
 
 Real Web Push (`backend/src/push/`, `web-push` + VAPID keys) — two daily reminders, both in IST regardless of the server's timezone:
-
 - **08:00** — "check off your habits" → tapping opens `/habits`
 - **23:00** — "today's page is still empty" → opens `/journal`, and it is **only sent if that day's journal entry is missing** (checked server-side)
 
 **How it works**:
 - Browser subscriptions are stored per user in Firebase (`pushSubs/*`); dead endpoints (404/410 from the push service) are cleaned up automatically.
 - A scheduler ticks every minute. Each reminder has a **catch-up span** (routine 08:00–12:00, journal 23:00–24:00) instead of an exact-minute window: on free hosting the server may be asleep at the target minute, and the span means the reminder goes out late rather than never. A per-user per-day send log (`pushLog/*`) guarantees at most one delivery. The scheduler also ticks 10 seconds after boot, so the very request that *wakes* a sleeping server triggers pending reminders.
-
-### 8.17 Analytics & Retrospectives
-
-The Analytics module (`/analytics`) gives you historical insight into your productivity habits, completed plans, and trends:
-- **KPI Metrics**: Total plans completed, active streaks, routine consistency rate, and journal cadence.
-- **Retrospective Review Mode**: Toggle between **Weekly** and **Monthly** review modes to reflect on:
-  - Weekly breakdowns (Mon–Sun daily task completions, habit streaks, and journaling consistency).
-  - Category distribution and time mix across various plan types.
-  - Review reflections and key milestone achievements.
 - Payloads use the Angular service worker's native notification format with click-through URLs, an absolute-path app icon, and a dedicated monochrome badge glyph (Android renders the status-bar icon as a silhouette, so a full-color icon would show as a blob).
 - **Keep-alive**: `GET /api/push/health` is a public endpoint meant for an uptime pinger (e.g. UptimeRobot every 5 minutes) so free-tier Render never sleeps through the reminder times.
 - **Frontend**: Profile → Notifications has the enable toggle (`SwPush` subscription flow) and a test button. The service worker only runs in production builds, so the card explains that on `ng serve` instead of showing a dead toggle.
 - **Env**: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (generate with `npx web-push generate-vapid-keys`); without them the module logs a warning and push endpoints answer 503.
+
+<a id="817-analytics-retrospectives"></a>
+### 8.17 Analytics & Retrospectives
+
+The Analytics module (`/analytics`) provides personal productivity metrics, activity timelines, and reflection tools:
+- **KPI Metrics Cards**:
+  - Total completed plans and completion rate %.
+  - Current & longest habit streak.
+  - Overall routine consistency rate across 30 days.
+  - Journal entry cadence and active freelance projects.
+- **Retrospective Review Mode**:
+  - Toggle between **Weekly** and **Monthly** review breakdowns.
+  - Weekly breakdown shows Mon–Sun day-by-day task completions and habit checks.
+  - Category distribution charts visualize how time and energy were divided across work, personal, travel, and health.
+  - Activity mix displays the proportion of tasks, habits, and journal reflections.
+
+<a id="818-categories"></a>
+### 8.18 Categories
+
+Categories provide color-coded taxonomy labels for organizing plans, tasks, and projects across the app:
+- **Custom Color Palette**: Choose from 10 distinct vibrant hex colors (`#10b981`, `#3b82f6`, `#f59e0b`, `#ef4444`, `#8b5cf6`, `#ec4899`, `#06b6d4`, `#f97316`, `#14b8a6`, `#6366f1`).
+- **Category Manager Modal**: Accessible from the sidebar navigation and mobile 3x3 "More" drawer (`CategoryManagerComponent`), allowing instant category creation, color updates, and deletion.
+- **Filter Integration**: The Plans page (`/tasks`) includes category filter capabilities to view tasks by project, department, or domain.
+- **Backend Schema**: Stored under `/categories/<id>` with `{ id, name, color, userId, createdAt }`. Endpoints: `GET /api/categories`, `POST /api/categories`, `DELETE /api/categories/:id`.
+
+<a id="819-authentication--glassmorphic-ui"></a>
+### 8.19 Authentication & Glassmorphic UI
+
+The authentication module (`/auth/login` and `/auth/register`) handles user onboarding, session persistence, and secure token rotation:
+- **Two-Token System**: Short-lived JWT access token (15m) + rolling refresh token (7d) stored in secure browser local storage.
+- **HTTP Interceptor**: Automatically attaches `Authorization: Bearer <token>` to all protected API calls and transparently intercepts 401 Unauthorized responses to rotate tokens and replay failed requests.
+- **Dark Theme Card Redesign**:
+  - In dark mode, the auth card features a custom deep midnight-navy frosted glassmorphism style (`background: rgba(10, 18, 36, 0.88)` with radial gradient `radial-gradient(circle at 30% 50%, rgba(13, 20, 38, 0.15) 0%, rgba(5, 9, 20, 0.38) 100%)` and soft glowing border `rgba(56, 189, 248, 0.22)`).
+  - This ensures high contrast and crisp legibility without blending or visually clashing with the night skyline desk background illustration.
+- **Password Visibility Toggle**: An interactive eye icon button allows users to toggle password masking on and off during login and registration.
+- **Route Guards**: `authGuard` prevents unauthorized access to protected dashboard/plan pages; `noAuthGuard` redirects authenticated users away from auth forms back to the dashboard.
 
 ---
 
@@ -1435,6 +4018,7 @@ See `HabitService.toggleToday()` for the pattern.
 
 ---
 
+<a id="10-adding-a-new-feature-module"></a>
 ## 10. Adding a new feature module
 
 Suppose you want to add a "Notes" feature.
@@ -1516,6 +4100,7 @@ Done. Roughly mirror the structure of `habits/` or `goals/` and you'll be consis
 
 ---
 
+<a id="11-running-the-project-locally"></a>
 ## 11. Running the project locally
 
 ### Prerequisites
@@ -1558,12 +4143,14 @@ Done. Roughly mirror the structure of `habits/` or `goals/` and you'll be consis
 
 ---
 
+<a id="12-concepts-used-in-this-project"></a>
 ## 12. Concepts used in this project
 
 A scannable catalog of every framework feature, language feature, and architectural pattern this project actually uses. Each entry has a one-line "what it is", a file pointer, and a short code example so you can find it in the codebase.
 
 ---
 
+<a id="121-frontend-angular-concepts"></a>
 ### 12.1 Frontend (Angular) concepts
 
 #### Components & structure
@@ -1801,6 +4388,7 @@ A scannable catalog of every framework feature, language feature, and architectu
 
 ---
 
+<a id="122-backend-nestjs-concepts"></a>
 ### 12.2 Backend (NestJS) concepts
 
 #### Module system
@@ -1978,6 +4566,7 @@ A scannable catalog of every framework feature, language feature, and architectu
 
 ---
 
+<a id="123-database-firebase-concepts"></a>
 ### 12.3 Database (Firebase) concepts
 
 #### NoSQL JSON tree
@@ -2064,6 +4653,7 @@ Habit check-in dates use `YYYY-MM-DD` (no time component) so we can do equality 
 
 ---
 
+<a id="124-cross-cutting-fullstack-concepts"></a>
 ### 12.4 Cross-cutting / fullstack concepts
 
 **HTTP request/response cycle** — browser sends a request (verb + URL + headers + body), server processes it, sends back a response (status code + headers + body). Stateless: each request is independent.
@@ -2098,6 +4688,7 @@ Habit check-in dates use `YYYY-MM-DD` (no time component) so we can do equality 
 
 ---
 
+<a id="13-glossary"></a>
 ## 13. Glossary
 
 - **API**: A list of URLs (endpoints) the backend exposes for the frontend to call.

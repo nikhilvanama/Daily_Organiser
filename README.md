@@ -10,13 +10,13 @@ A personal productivity app for managing plans, goals, daily habits, and a calen
 
 | Feature | What it does |
 |---------|------|
-| **Dashboard** | Today's snapshot: stats, schedule, goal progress, Daily Routine widget (ring + heatmap + interactive checklist), and the **Daily Digest** morning/evening executive briefing bar with live indicator dot |
-| **My Plans** | All plans with dual view modes: classic paginated **List View** or modern 3-lane **Kanban Board View** (To Do → In Progress → Done) with drag-and-drop & micro-actions; **Subtasks & Checklists** (`☑ 2/5`); **Smart Capture** natural-language quick add (`#trip !high`); type chips, status/priority filters |
+| **Dashboard** | Today's snapshot: stats, schedule, goal progress, Daily Routine widget (ring + heatmap + interactive checklist), and the **Daily Digest** morning/evening executive briefing bar positioned cleanly in the header with live pulse alert dot |
+| **My Plans** | All plans with dual view modes: classic paginated **List View** or modern 3-lane **Kanban Board View** (To Do → In Progress → Done) with drag-and-drop & micro-actions; **Smart Date-Priority Sorting** (tomorrow's plans prioritized first by default); **Subtasks & Checklists** (`☑ 2/5`); **Smart Capture** natural-language quick add (`#trip !high`); button loading spinners; square mobile icons; type chips, status/priority filters |
 | **Goals** | Goals with milestones, mini-goals, progress %, drag-and-drop card reordering, per-goal link, resources, target dates |
 | **Daily Routine (Habits)** | Per-weekday habit tracker with streaks, 30-day heatmap, schedule filter chips, backfill past dates, time intervals |
 | **Journal** | One reflection entry per day with mood emoji, journaling streak, calendar date-picker with entry dots, past-entries browser |
 | **Projects (freelance)** | Project pipeline (LEAD → QUOTED → IN_PROGRESS → DELIVERED → PAID/LOST/ON_HOLD) with per-project payments, **Payment Pending filter chip**, interactive outstanding balance stat card, live search, deadlines, progress, sample links |
-| **Trips** | Kanban board (Bucket List → Planning → Booked → Visited) with drag-and-drop and per-lane sorting. Simple **Trip Checklist** (`☑ 3/5`) for tickets, stay, and packing. Trips with dates auto-sync to the calendar AND trigger the habit trip-day exclusion |
+| **Trips** | Kanban board (Bucket List → Planning → Booked → Visited) with drag-and-drop and per-lane sorting. Dedicated **Trip Preparation & Packing Checklist** (`☑ 3/5`) with one-click quick templates (Essentials Pack, Packing List, Itinerary & Spots), category tagging (Tickets, Stay, Places, Packing, Other), and consolidated Notes for travel reels, blogs & itineraries. Trips with dates auto-sync to the calendar AND trigger the habit trip-day exclusion |
 | **Buy List** | Kanban board (Want → Considering → Bought → Skipped) with drag-and-drop. Tracks urgency, estimated vs actual price, store, product link |
 | **Calendar** | Monthly grid showing plans + Google Calendar events plotted by date; office-hours / weekends / birthdays / leaves / ✈ trip overlays; month-picker dropdown; day summary popups; mobile-optimized view centered on today |
 | **Analytics & Retrospectives** | KPI cards, daily activity chart, Weekly Review, **Retrospective Review Mode** (Weekly & Monthly review breakdowns with category distribution and reflection metrics), routine-by-weekday and activity-mix charts |
@@ -26,9 +26,9 @@ A personal productivity app for managing plans, goals, daily habits, and a calen
 | **Themes & Appearance** | Light, Dark, and Paper (warm serif planner look); six primary colors with per-theme shades; auto day/night switching on by default |
 | **Sidebar & Navigation** | Choose which modules appear in the sidebar nav (per device, from Profile); modern mobile navigation with **5-tab bottom bar** (Home, Plans, raised glowing AI orb, Calendar, More) and 3x3 modal grid drawer |
 | **PWA** | Installable on mobile with app icon, full-screen standalone mode, mobile topbar with logo, search, and user avatar dropdown menu |
-| **Categories** | User-defined color-coded labels shared by tasks |
+| **Categories** | User-defined color-coded labels (10 palette colors) shared across tasks and wishlists via Category Manager modal |
 | **Google Calendar sync** | Two-way: push app plans to Google AND pull events from your subscribed Google calendars (holidays, birthdays, third-party bookings) for read-only display |
-| **Auth** | Email/password register & login, JWT access tokens + refresh-token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism in dark mode |
+| **Auth** | Email/password register & login, JWT access tokens + refresh-token rotation, auto-redirect on expired session, custom illustrated backgrounds with midnight-navy frosted glassmorphism card in dark mode and password visibility toggle |
 
 ---
 
